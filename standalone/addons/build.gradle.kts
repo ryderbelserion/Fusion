@@ -1,6 +1,6 @@
 plugins {
     `config-publish`
-    `java-plugin`
+    `shadow-plugin`
 }
 
 project.group = "${rootProject.group}.addons"
