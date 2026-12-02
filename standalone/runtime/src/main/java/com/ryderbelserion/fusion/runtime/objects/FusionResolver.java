@@ -17,4 +17,12 @@ public class FusionResolver {
     public void addDependency(final RemoteDependency dependency) {
         this.dependencies.add(dependency);
     }
+
+    public List<RemoteRepository> getRepositories() {
+        return this.repositories;
+    }
+
+    public List<RemoteDependency> getDependencies() {
+        return this.dependencies;
+    }
 }

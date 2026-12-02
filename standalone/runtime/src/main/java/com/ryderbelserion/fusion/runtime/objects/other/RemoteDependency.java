@@ -15,4 +15,8 @@ public final class RemoteDependency {
     public DefaultArtifact getArtifact() {
         return this.artifact;
     }
+
+    public String getVersion() {
+        return this.artifact.getVersion();
+    }
 }

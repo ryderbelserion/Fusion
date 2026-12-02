@@ -6,7 +6,7 @@ plugins {
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    //api(project(":fusion-runtime"))
+    api(project(":fusion-runtime"))
 }
 
 tasks {

@@ -1,5 +1,12 @@
 package com.ryderbelserion.fusion.runtime.objects.other;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.concurrent.TimeUnit;
+
 @SuppressWarnings("ClassCanBeRecord")
 public class RemoteRepository {
 
@@ -11,6 +18,39 @@ public class RemoteRepository {
         this.scope = scope;
         this.url = url;
         this.id = id;
+    }
+
+    public InputStream open(final RemoteDependency dependency, final String userAgent) throws IOException {
+        final URL target = URI.create(this.url + dependency.getArtifact().getArtifactUrl()).toURL();
+
+        final URLConnection connection = target.openConnection();
+
+        connection.setRequestProperty("User-Agent", userAgent);
+
+        connection.setConnectTimeout((int) TimeUnit.SECONDS.toMillis(5));
+        connection.setReadTimeout((int) TimeUnit.SECONDS.toMillis(10));
+
+        return connection.getInputStream();
+    }
+
+    public byte[] download(final RemoteDependency dependency, final String userAgent) throws Exception {
+        try {
+            try (final InputStream inputStream = open(dependency, userAgent)) {
+                if (inputStream == null) {
+                    throw new Exception("The repository isn't valid");
+                }
+
+                final byte[] bytes = inputStream.readAllBytes();
+
+                if (bytes.length == 0) {
+                    throw new Exception("The bytes are empty.");
+                }
+
+                return bytes;
+            }
+        } catch (final Exception exception) {
+            throw new Exception("The dependency is shit.");
+        }
     }
 
     public String getScope() {
