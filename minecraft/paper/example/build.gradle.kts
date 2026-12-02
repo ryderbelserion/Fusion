@@ -2,7 +2,7 @@ plugins {
     `paper-plugin`
 }
 
-project.group = "${rootProject.name}.paper"
+project.group = "${rootProject.group}.paper"
 
 dependencies {
     api(project(":fusion-paper"))

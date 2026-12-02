@@ -3,7 +3,7 @@ plugins {
     `java-plugin`
 }
 
-project.group = "${rootProject.name}.api"
+project.group = "${rootProject.group}.api"
 
 dependencies {
     compileOnly(project(":fusion-files"))

@@ -3,7 +3,7 @@ plugins {
     `paper-plugin`
 }
 
-project.group = "${rootProject.name}.paper"
+project.group = "${rootProject.group}.paper"
 
 dependencies {
     api(project(":fusion-kyori"))
@@ -13,6 +13,7 @@ dependencies {
 
 tasks {
     shadowJar {
-        relocate("org.spongepowered:configurate-yaml", "${project.group}.internal.yaml")
+        relocate("org.spongepowered.configurate", "${project.group}.internal.configurate")
+        relocate("org.yaml.snakeyaml", "${project.group}.internal.snakeyaml")
     }
 }

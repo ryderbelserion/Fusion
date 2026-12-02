@@ -3,7 +3,7 @@ plugins {
     `shadow-plugin`
 }
 
-project.group = "${rootProject.name}.kyori"
+project.group = "${rootProject.group}.kyori"
 
 repositories {
     maven("https://libraries.minecraft.net")

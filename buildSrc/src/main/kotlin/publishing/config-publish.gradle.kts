@@ -1,13 +1,32 @@
 plugins {
     id("com.jeff-media.fix-javadoc-plugin")
+    id("shadow-plugin")
 
     `maven-publish`
-    `java-library`
 }
 
 val libs: VersionCatalog = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
 
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+
+    withSourcesJar()
+    withJavadocJar()
+}
+
 tasks {
+    jar {
+        archiveClassifier.set("plain")
+    }
+
+    shadowJar {
+        archiveClassifier.set("")
+    }
+
+    assemble {
+        dependsOn(shadowJar)
+    }
+
     javadoc {
         val name = rootProject.name
         val options = options as StandardJavadocDocletOptions
@@ -29,7 +48,10 @@ tasks {
                 groupId = rootProject.group as String
                 artifactId = project.name
 
-                from(components["java"])
+                artifact(tasks.named("sourcesJar"))
+                artifact(tasks.named("javadocJar"))
+
+                from(components["shadow"])
             }
         }
 
@@ -59,7 +81,7 @@ tasks {
 
     compileJava {
         options.encoding = Charsets.UTF_8.name()
-        options.release.set(21)
+        options.release.set(25)
     }
 
     javadoc {

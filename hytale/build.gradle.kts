@@ -3,7 +3,7 @@ plugins {
     `java-plugin`
 }
 
-project.group = "${rootProject.name}.hytale"
+project.group = "${rootProject.group}.hytale"
 
 repositories {
     maven("https://maven.hytale.com/release")
