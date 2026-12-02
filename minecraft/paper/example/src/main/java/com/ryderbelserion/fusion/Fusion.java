@@ -24,6 +24,8 @@ public class Fusion extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        final Path path = getDataPath();
+
         this.fusion = new FusionPaper(this);
         this.fusion.init();
 
