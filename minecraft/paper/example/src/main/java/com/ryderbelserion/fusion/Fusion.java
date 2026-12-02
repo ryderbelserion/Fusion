@@ -1,11 +1,7 @@
 package com.ryderbelserion.fusion;
 
-import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.commands.SimpleCommand;
-import com.ryderbelserion.fusion.commands.types.items.ItemCommand;
-import com.ryderbelserion.fusion.commands.types.ReloadCommand;
-import com.ryderbelserion.fusion.commands.types.items.SkullCommand;
+import com.ryderbelserion.fusion.commands.CommandManager;
 import com.ryderbelserion.fusion.config.ConfigManager;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.api.enums.Level;
@@ -14,11 +10,7 @@ import com.ryderbelserion.fusion.core.api.registry.message.adapter.YamlMessageAd
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.paper.FusionPaper;
-import io.papermc.paper.command.brigadier.CommandSourceStack;
-import io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager;
-import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.event.Listener;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -36,8 +28,6 @@ public class Fusion extends JavaPlugin implements Listener {
         this.fusion.init();
 
         final FileManager fileManager = this.fusion.getFileManager();
-
-        final Path path = getDataPath();
 
         new ConfigManager(this.fusion, path).init();
 
@@ -94,20 +84,7 @@ public class Fusion extends JavaPlugin implements Listener {
 
         fileManager.saveFile(path.resolve("test.yml"));
 
-        final LifecycleEventManager<Plugin> eventManager = getLifecycleManager();
-
-        // Register commands.
-        eventManager.registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            LiteralArgumentBuilder<CommandSourceStack> root = new SimpleCommand(this).registerPermissions().literal().createBuilder();
-
-            List.of(
-                    new ItemCommand(this),
-                    new ReloadCommand(this),
-                    new SkullCommand(this)
-            ).forEach(type -> root.then(type.literal()));
-
-            event.registrar().register(root.build(), "The base command for Fusion!");
-        });
+        new CommandManager(this).init();
     }
 
     public @NonNull final FusionPaper getFusion() {
