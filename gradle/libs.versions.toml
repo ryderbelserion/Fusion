@@ -15,6 +15,11 @@ paper = "26.3.build.+" # https://github.com/PaperMC/Paper
 ## Velocity API
 velocity = "4.2.1-SNAPSHOT" # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
 
+## Fabric API
+fabric-loader = "0.20.1" # https://fabricmc.net/develop/
+fabric-loom = "1.19-SNAPSHOT" # https://fabricmc.net/develop/
+fabric-api = "0.168.0+26.3" # https://fabricmc.net/develop/
+
 ## Minecraft API
 minecraft = "26.3" # https://minecraft.net
 brigadier = "1.3.10" # https://minecraft.net
@@ -44,6 +49,10 @@ laser = "1.7.0" # https://github.com/ryderbelserion/Laser
 
 #### Publishing Link
 url = "https://repo.crazycrew.us/releases"
+[plugins]
+# https://fabricmc.net/develop/
+fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }
+
 [libraries]
 # https://github.com/mfnalex/gradle-fix-javadoc-plugin/
 fix-javadoc = { module = "com.jeff-media.fix-javadoc-plugin:com.jeff-media.fix-javadoc-plugin.gradle.plugin", version.ref = "fix-javadoc" }
@@ -92,6 +101,13 @@ hmcwraps = { module = "de.skyslycer.hmcwraps:api", version.ref = "hmcwraps" }
 
 # https://github.com/ryderbelserion/Fusion
 laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
+
+# https://fabricmc.net/develop/
+fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }
+fabric-loader = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fabric-loader" }
+
+# Mojang API
+minecraft = { group = "com.mojang", name = "minecraft", version.ref = "minecraft" }
 
 # https://github.com/KyoriPowered/adventure/
 kyori-legacy = { module = "net.kyori:adventure-text-serializer-legacy", version.ref = "adventure" }

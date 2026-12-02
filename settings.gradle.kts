@@ -1,5 +1,7 @@
 pluginManagement {
     repositories {
+        maven("https://maven.fabricmc.net/")
+
         gradlePluginPortal()
         mavenCentral()
     }
@@ -15,6 +17,7 @@ listOf(
     "minecraft/paper/example" to "paper-example",
 
     "minecraft/velocity" to "velocity",
+    "minecraft/fabric" to "fabric",
     "minecraft/paper" to "paper",
     "minecraft/kyori" to "kyori",
 
