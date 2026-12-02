@@ -37,7 +37,10 @@ hmcwraps = "1.8.2" # https://docs.hibiscusmc.com/hmcwraps/api/
 fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin/
 shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 
+#### Logging API
 tinylog = "2.8.1" # https://tinylog.org/getting-started/
+
+laser = "1.7.0" # https://github.com/ryderbelserion/Laser
 
 #### Publishing Link
 url = "https://repo.crazycrew.us/releases"
@@ -87,12 +90,16 @@ nexo = { module = "com.nexomc:nexo", version.ref = "nexo" }
 # https://docs.hibiscusmc.com/hmcwraps/api/
 hmcwraps = { module = "de.skyslycer.hmcwraps:api", version.ref = "hmcwraps" }
 
+# https://github.com/ryderbelserion/Fusion
+laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
+
 # https://github.com/KyoriPowered/adventure/
 kyori-legacy = { module = "net.kyori:adventure-text-serializer-legacy", version.ref = "adventure" }
 kyori-logger = { module = "net.kyori:adventure-text-logger-slf4j", version.ref = "adventure" }
 kyori-text = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
 kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 
+# Logging API
 tinylog-log4j = { module = "org.tinylog:slf4j-tinylog", version.ref = "tinylog" }
 tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
 tinylog-api = { module = "org.tinylog:tinylog-api", version.ref = "tinylog" }

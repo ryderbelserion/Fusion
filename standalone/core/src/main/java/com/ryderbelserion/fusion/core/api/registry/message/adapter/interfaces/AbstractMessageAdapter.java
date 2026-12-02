@@ -6,7 +6,7 @@ import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.ScopedConfigurationNode;
 
 @NullMarked
-public abstract class IMessageAdapter<N extends ScopedConfigurationNode<N>> {
+public abstract class AbstractMessageAdapter<N extends ScopedConfigurationNode<N>> {
 
     protected final FusionCore fusion = (FusionCore) FusionProvider.api();
 
@@ -14,7 +14,7 @@ public abstract class IMessageAdapter<N extends ScopedConfigurationNode<N>> {
     protected final N configuration;
     protected final Object[] path;
 
-    public IMessageAdapter(final N configuration, final String defaultValue, final Object... path) {
+    public AbstractMessageAdapter(final N configuration, final String defaultValue, final Object... path) {
         this.configuration = configuration.node(path);
         this.defaultValue = defaultValue;
         this.path = path;

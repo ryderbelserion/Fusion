@@ -1,6 +1,6 @@
 package com.ryderbelserion.fusion.core.api.registry.message.adapter;
 
-import com.ryderbelserion.fusion.core.api.registry.message.adapter.interfaces.IMessageAdapter;
+import com.ryderbelserion.fusion.core.api.registry.message.adapter.interfaces.AbstractMessageAdapter;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
 import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @NullMarked
-public class YamlMessageAdapter extends IMessageAdapter<CommentedConfigurationNode> {
+public final class YamlMessageAdapter extends AbstractMessageAdapter<CommentedConfigurationNode> {
 
     private final String value;
 
@@ -28,7 +28,7 @@ public class YamlMessageAdapter extends IMessageAdapter<CommentedConfigurationNo
     }
 
     @Override
-    public final String getValue() {
+    public String getValue() {
         return this.value;
     }
 }
