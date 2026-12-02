@@ -9,10 +9,10 @@ public enum LibraryEnum {
 
     laser_paper(
             "com{}ryderbelserion{}laser",
-            "laser-paper",
+            "laser-velocity",
             "1.7.0",
-            "d07ef8b618b7b8eed46bea05c27013e85426c54a65635d9d488cc8a3b7159cfb",
-            "laser-paper.jar"
+            "af1ffcce576740cc536df00b144dcc8a037a21155309ade336474c7a76f55d79",
+            "laser-velocity.jar"
     );
 
     private final RemoteDependency dependency;

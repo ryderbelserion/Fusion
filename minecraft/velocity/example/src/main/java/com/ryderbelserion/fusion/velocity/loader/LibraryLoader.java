@@ -13,7 +13,7 @@ public class LibraryLoader {
     private final Logger logger;
 
     public LibraryLoader(final Path path, final Logger logger) {
-        this.fusionLibrary = new FusionLibrary(path);
+        this.fusionLibrary = new FusionLibrary(path, "fusion-velocity-example");
         this.logger = logger;
     }
 

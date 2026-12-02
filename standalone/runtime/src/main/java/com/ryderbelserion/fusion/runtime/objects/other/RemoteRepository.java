@@ -1,5 +1,6 @@
 package com.ryderbelserion.fusion.runtime.objects.other;
 
+import com.ryderbelserion.fusion.runtime.exceptions.DependencyException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -7,7 +8,6 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.concurrent.TimeUnit;
 
-@SuppressWarnings("ClassCanBeRecord")
 public class RemoteRepository {
 
     private final String scope;
@@ -33,7 +33,7 @@ public class RemoteRepository {
         return connection.getInputStream();
     }
 
-    public byte[] download(final RemoteDependency dependency, final String userAgent) throws Exception {
+    public byte[] download(final RemoteDependency dependency, final String userAgent) {
         try {
             try (final InputStream inputStream = open(dependency, userAgent)) {
                 if (inputStream == null) {
@@ -43,13 +43,13 @@ public class RemoteRepository {
                 final byte[] bytes = inputStream.readAllBytes();
 
                 if (bytes.length == 0) {
-                    throw new Exception("The bytes are empty.");
+                    throw new DependencyException("The bytes are 0!");
                 }
 
                 return bytes;
             }
         } catch (final Exception exception) {
-            throw new Exception("The dependency is shit.");
+            throw new DependencyException("Failed to fetch dependency %s with user agent %s".formatted(dependency.getArtifact().getArtifactUrl(), userAgent));
         }
     }
 
