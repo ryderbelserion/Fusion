@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.runtime.exceptions;
+package com.ryderbelserion.fusion.loader.exceptions;
 
 import org.jspecify.annotations.NullMarked;
 

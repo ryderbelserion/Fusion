@@ -1,6 +1,6 @@
-package com.ryderbelserion.fusion.runtime.objects.other.artifact;
+package com.ryderbelserion.fusion.loader.objects.artifact;
 
-import com.ryderbelserion.fusion.runtime.exceptions.DependencyException;
+import com.ryderbelserion.fusion.loader.exceptions.DependencyException;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 import java.security.MessageDigest;

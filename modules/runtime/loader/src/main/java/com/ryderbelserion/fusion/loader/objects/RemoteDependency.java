@@ -1,6 +1,6 @@
-package com.ryderbelserion.fusion.runtime.objects.other;
+package com.ryderbelserion.fusion.loader.objects;
 
-import com.ryderbelserion.fusion.runtime.objects.other.artifact.DefaultArtifact;
+import com.ryderbelserion.fusion.loader.objects.artifact.DefaultArtifact;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
