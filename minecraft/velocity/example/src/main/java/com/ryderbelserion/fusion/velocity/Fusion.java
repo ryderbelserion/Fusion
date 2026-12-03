@@ -10,8 +10,6 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import java.nio.file.Path;
-import java.util.Base64;
-import java.util.HexFormat;
 
 @Plugin(id = "fusion", description = "The example plugin", authors = "ryderbelserion", version = "1.0.0")
 public class Fusion {
@@ -35,8 +33,6 @@ public class Fusion {
         fusion = this;
 
         this.logger.warn("The plugin is ready to go!");
-
-        this.logger.warn("Value: {}", HexFormat.of().formatHex(Base64.getDecoder().decode("B8Y0QFmvMKE1FEIJx8i9ZmuIIxJEIuyFmGTSCdSrfKE=")));
 
         this.loader.init();
     }
