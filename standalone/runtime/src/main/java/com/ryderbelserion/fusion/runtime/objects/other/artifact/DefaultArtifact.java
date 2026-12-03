@@ -2,7 +2,7 @@ package com.ryderbelserion.fusion.runtime.objects.other.artifact;
 
 import com.ryderbelserion.fusion.runtime.exceptions.DependencyException;
 import org.jspecify.annotations.NullMarked;
-
+import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
@@ -15,13 +15,15 @@ public final class DefaultArtifact {
     private final String artifact;
     private final byte[] checksum;
     private final String version;
+    private final Path path;
 
-    public DefaultArtifact(final String artifactName, final String artifact, final String artifactUrl, final String checksum, final String version) {
+    public DefaultArtifact(final String artifactName, final String artifact, final String artifactUrl, final String checksum, final String version, final Path path) {
         this.artifactName = artifactName;
         this.artifactUrl = artifactUrl;
         this.artifact = artifact;
         this.checksum = HexFormat.of().parseHex(checksum);
         this.version = version;
+        this.path = path;
     }
 
     public String getArtifactName() {
@@ -54,5 +56,9 @@ public final class DefaultArtifact {
 
     public String getVersion() {
         return this.version;
+    }
+
+    public Path getPath() {
+        return this.path;
     }
 }

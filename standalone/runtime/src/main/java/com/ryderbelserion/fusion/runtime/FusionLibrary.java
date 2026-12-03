@@ -1,7 +1,6 @@
 package com.ryderbelserion.fusion.runtime;
 
 import com.ryderbelserion.fusion.runtime.exceptions.DependencyException;
-import com.ryderbelserion.fusion.runtime.objects.FusionResolver;
 import com.ryderbelserion.fusion.runtime.objects.other.RemoteDependency;
 import com.ryderbelserion.fusion.runtime.objects.other.RemoteRepository;
 import com.ryderbelserion.fusion.runtime.objects.other.artifact.DefaultArtifact;
@@ -9,19 +8,21 @@ import org.jspecify.annotations.NullMarked;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HexFormat;
 import java.util.List;
+import java.util.logging.Logger;
 
 @NullMarked
 public final class FusionLibrary {
 
     private final FusionResolver resolver;
     private final String userAgent;
+    private final Logger logger;
     private final Path path;
 
     public FusionLibrary(final Path path, final String userAgent) {
         this.resolver = new FusionResolver();
         this.path = path.resolve(".libs");
+        this.logger = Logger.getLogger(userAgent);
         this.userAgent = userAgent;
     }
 
@@ -40,27 +41,16 @@ public final class FusionLibrary {
             for (final RemoteDependency dependency : dependencies) {
                 final DefaultArtifact artifact = dependency.getArtifact();
 
-                final Path path = this.path.resolve(artifact.getArtifactName());
+                final Path path = artifact.getPath();
 
                 if (Files.exists(path)) {
+                    this.logger.info("Path %s already has been downloaded!".formatted(path));
+
                     continue;
                 }
 
-                try {
-                    final byte[] bytes = index.download(dependency, this.userAgent);
-
-                    final byte[] hash = artifact.createDigest().digest(bytes);
-
-                    if (!artifact.isValid(hash)) {
-                        final HexFormat hex = HexFormat.of();
-
-                        throw new DependencyException("Checksum mismatch for %s: expected %s, got %s (%d bytes)".formatted(
-                                dependency, hex.formatHex(artifact.getChecksum()), hex.formatHex(hash), bytes.length));
-                    }
-
-                    Files.write(path, bytes);
-                } catch (final Exception exception) {
-                    throw new DependencyException("Failed to write to %s with reason %s".formatted(path, exception.getMessage()));
+                if (index.download(dependency, this.userAgent)) {
+                    this.logger.info("Path %s has successfully been downloaded!".formatted(path));
                 }
             }
         }

@@ -1,14 +1,23 @@
 package com.ryderbelserion.fusion.runtime.objects.other;
 
 import com.ryderbelserion.fusion.runtime.exceptions.DependencyException;
+import com.ryderbelserion.fusion.runtime.objects.other.artifact.DefaultArtifact;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URI;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.concurrent.TimeUnit;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.HexFormat;
+import java.util.logging.Logger;
 
 public class RemoteRepository {
+
+    private final HttpClient client = HttpClient.newBuilder()
+            .followRedirects(HttpClient.Redirect.ALWAYS)
+            .build();
 
     private final String scope;
     private final String url;
@@ -20,37 +29,43 @@ public class RemoteRepository {
         this.id = id;
     }
 
-    public InputStream open(final RemoteDependency dependency, final String userAgent) throws IOException {
-        final URL target = URI.create(this.url + dependency.getArtifact().getArtifactUrl()).toURL();
+    public boolean download(final RemoteDependency dependency, final String userAgent) {
+        final DefaultArtifact artifact = dependency.getArtifact();
+        final Logger logger = Logger.getLogger(userAgent);
+        final Path path = artifact.getPath();
 
-        final URLConnection connection = target.openConnection();
+        final HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(this.url + artifact.getArtifactUrl()))
+                .header("User-Agent", userAgent)
+                .timeout(Duration.ofSeconds(5))
+                .build();
 
-        connection.setRequestProperty("User-Agent", userAgent);
+        return this.client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray()).thenApply(arg -> {
+            if (arg.statusCode() != 200) {
+                logger.warning("Failed to resolve response for %s with error code %s, Continuing until we find the dependency!".formatted(artifact.getArtifactName(), arg.statusCode()));
 
-        connection.setConnectTimeout((int) TimeUnit.SECONDS.toMillis(5));
-        connection.setReadTimeout((int) TimeUnit.SECONDS.toMillis(10));
-
-        return connection.getInputStream();
-    }
-
-    public byte[] download(final RemoteDependency dependency, final String userAgent) {
-        try {
-            try (final InputStream inputStream = open(dependency, userAgent)) {
-                if (inputStream == null) {
-                    throw new Exception("The repository isn't valid");
-                }
-
-                final byte[] bytes = inputStream.readAllBytes();
-
-                if (bytes.length == 0) {
-                    throw new DependencyException("The bytes are 0!");
-                }
-
-                return bytes;
+                return false;
             }
-        } catch (final Exception exception) {
-            throw new DependencyException("Failed to fetch dependency %s with user agent %s".formatted(dependency.getArtifact().getArtifactUrl(), userAgent));
-        }
+
+            final byte[] body = arg.body();
+            final byte[] digested = artifact.createDigest().digest(body);
+
+            if (!artifact.isValid(digested)) {
+                final HexFormat formatter = HexFormat.of();
+
+                logger.warning("Checksum mismatch for %s: expected %s, got %s (%d bytes)".formatted(artifact.getArtifactName(), formatter.formatHex(artifact.getChecksum()), formatter.formatHex(digested), body.length));
+
+                return false;
+            }
+
+            try {
+                Files.write(path, body);
+
+                return true;
+            } catch (final IOException exception) {
+                throw new DependencyException("Failed to write %s to %s".formatted(body, path), exception);
+            }
+        }).join();
     }
 
     public String getScope() {

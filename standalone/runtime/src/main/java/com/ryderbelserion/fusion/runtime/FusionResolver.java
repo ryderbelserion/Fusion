@@ -1,4 +1,4 @@
-package com.ryderbelserion.fusion.runtime.objects;
+package com.ryderbelserion.fusion.runtime;
 
 import com.ryderbelserion.fusion.runtime.objects.other.RemoteDependency;
 import com.ryderbelserion.fusion.runtime.objects.other.RemoteRepository;
