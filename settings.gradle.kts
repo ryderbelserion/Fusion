@@ -26,6 +26,10 @@ listOf(
     "standalone/files" to "files",
     "standalone/core" to "core",
 
+    // annotation processor
+    "modules/runtime/processor" to "processor",
+    "modules/runtime/loader" to "loader",
+
     //"hytale" to "hytale",
     "api" to "api"
 ).forEach {
