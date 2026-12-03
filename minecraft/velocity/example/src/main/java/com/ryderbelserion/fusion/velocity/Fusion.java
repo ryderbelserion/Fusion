@@ -2,6 +2,7 @@ package com.ryderbelserion.fusion.velocity;
 
 import com.google.inject.Inject;
 import com.ryderbelserion.fusion.velocity.loader.LibraryLoader;
+import com.ryderbelserion.laser.core.objects.keys.LaserKey;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.plugin.Plugin;
@@ -35,6 +36,10 @@ public class Fusion {
         this.logger.warn("The plugin is ready to go!");
 
         this.loader.init();
+
+        final LaserKey key = LaserKey.of("example");
+
+        this.logger.warn("Key: {}", key.hashCode());
     }
 
     public @NonNull final LibraryLoader getLoader() {
