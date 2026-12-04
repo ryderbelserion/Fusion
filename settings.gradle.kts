@@ -12,6 +12,7 @@ plugins {
 rootProject.name = "Fusion"
 
 listOf(
+    "minecraft/velocity/example" to "velocity-example",
     "minecraft/paper/example" to "paper-example",
 
     "minecraft/velocity" to "velocity",
@@ -20,8 +21,14 @@ listOf(
 
     "standalone/addons/weeb-addon" to "weeb-addon-example",
     "standalone/addons" to "addons",
+
     "standalone/files" to "files",
     "standalone/core" to "core",
+
+    // annotation processor
+    "modules/runtime/processor" to "processor",
+    // core plugin
+    "modules/runtime/loader" to "loader",
 
     //"hytale" to "hytale",
     "api" to "api"

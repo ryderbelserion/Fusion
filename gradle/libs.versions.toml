@@ -20,7 +20,7 @@ minecraft = "26.3" # https://minecraft.net
 brigadier = "1.3.10" # https://minecraft.net
 
 ## Better Annotations
-jspecify = "1.0.0" # https://jspecify.dev/docs/using/
+jspecify = "1.0.1" # https://jspecify.dev/docs/using/
 
 ### Custom Item API
 craftengine = "26.9" # https://github.com/Xiao-MoMi/craft-engine
@@ -41,6 +41,10 @@ shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 tinylog = "2.8.1" # https://tinylog.org/getting-started/
 
 laser = "1.7.0" # https://github.com/ryderbelserion/Laser
+
+relocator = "1.8" # https://github.com/lucko/jar-relocator
+gson = "2.15.0" # https://github.com/google/gson
+asm = "9.11.1" # https://gitlab.ow2.org/asm/asm
 
 #### Publishing Link
 url = "https://repo.crazycrew.us/releases"
@@ -91,6 +95,7 @@ nexo = { module = "com.nexomc:nexo", version.ref = "nexo" }
 hmcwraps = { module = "de.skyslycer.hmcwraps:api", version.ref = "hmcwraps" }
 
 # https://github.com/ryderbelserion/Fusion
+laser-velocity = { module = "com.ryderbelserion.laser:laser-velocity", version.ref = "laser" }
 laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
 
 # https://github.com/KyoriPowered/adventure/
@@ -106,6 +111,16 @@ tinylog-api = { module = "org.tinylog:tinylog-api", version.ref = "tinylog" }
 
 # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
 velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+
+## Runtime Loader
+# https://github.com/lucko/jar-relocator
+relocator = { module = "me.lucko:jar-relocator", version.ref = "relocator" }
+
+# https://github.com/google/gson
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+
+# https://gitlab.ow2.org/asm/asm
+asm = { module = "org.ow2.asm:asm-commons", version.ref = "asm" }
 [bundles]
 adventure = [
     "kyori-legacy",

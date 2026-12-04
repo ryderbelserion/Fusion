@@ -15,11 +15,11 @@ public final class FusionVelocity extends FusionKyori<Audience> {
     private final ComponentLogger logger;
     private final String namespace;
 
-    public FusionVelocity(final String namespace, final ComponentLogger logger, final Path path) {
+    public FusionVelocity(final ComponentLogger logger, final String namespace, final Path path) {
         super(path);
 
-        this.logger = logger;
         this.namespace = namespace;
+        this.logger = logger;
     }
 
     @Override
