@@ -22,12 +22,12 @@ listOf(
     "standalone/addons/weeb-addon" to "weeb-addon-example",
     "standalone/addons" to "addons",
 
-    "standalone/runtime" to "runtime",
     "standalone/files" to "files",
     "standalone/core" to "core",
 
     // annotation processor
     "modules/runtime/processor" to "processor",
+    // core plugin
     "modules/runtime/loader" to "loader",
 
     //"hytale" to "hytale",

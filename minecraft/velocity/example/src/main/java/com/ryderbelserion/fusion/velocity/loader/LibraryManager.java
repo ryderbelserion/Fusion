@@ -2,19 +2,18 @@ package com.ryderbelserion.fusion.velocity.loader;
 
 import com.ryderbelserion.fusion.loader.FusionLoader;
 import com.ryderbelserion.fusion.loader.objects.RemoteRepository;
+import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.ryderbelserion.fusion.velocity.enums.LibraryEnum;
-import org.slf4j.Logger;
 import java.nio.file.Path;
 
 public class LibraryManager {
 
     private final FusionLoader loader;
-    private final Logger logger;
     private final Path path;
 
-    public LibraryManager(final Path path, final Logger logger) {
-        this.loader = new FusionLoader(this.path = path, "fusion");
-        this.logger = logger;
+    public LibraryManager(final FusionVelocity fusion) {
+        this.loader = fusion.getLoader();
+        this.path = fusion.getCache();
     }
 
     public void init() {
@@ -35,6 +34,6 @@ public class LibraryManager {
     }
 
     public Path getPath() {
-        return this.loader.getPath();
+        return this.path;
     }
 }

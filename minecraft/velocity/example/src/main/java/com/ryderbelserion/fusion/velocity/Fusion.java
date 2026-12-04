@@ -1,13 +1,14 @@
 package com.ryderbelserion.fusion.velocity;
 
 import com.google.inject.Inject;
-import com.ryderbelserion.fusion.velocity.loader.LibraryLoader;
 import com.ryderbelserion.fusion.velocity.loader.LibraryManager;
+import com.ryderbelserion.laser.core.objects.keys.LaserKey;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
+import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import java.nio.file.Path;
@@ -29,28 +30,29 @@ public class Fusion {
     }
 
     private LibraryManager manager;
-    private LibraryLoader loader;
+    private FusionVelocity velocity;
 
     @Subscribe
     public void onProxyInitializeEvent(ProxyInitializeEvent event) {
         fusion = this;
 
-        this.manager = new LibraryManager(this.path, this.logger);
-        this.loader = new LibraryLoader(this.path);
+        this.velocity = new FusionVelocity(
+                this.server.getPluginManager(),
+                this,
+                "fusion",
+                ComponentLogger.logger("fusion"),
+                this.path
+        );
+
+        this.manager = new LibraryManager(this.velocity);
 
         this.manager.init(); // download dependencies, soon to be where the logic for adding to classpaths as soon as I finish it.
 
-        this.loader.init(); // load into class path.
-
-        //this.logger.warn("Key: {}", LaserKey.of("test").name());
+        this.logger.warn("Key: {}", LaserKey.of("test").name());
     }
 
     public @NonNull final LibraryManager getManager() {
         return this.manager;
-    }
-
-    public @NonNull final LibraryLoader getLoader() {
-        return this.loader;
     }
 
     public @NonNull static Fusion getFusion() {

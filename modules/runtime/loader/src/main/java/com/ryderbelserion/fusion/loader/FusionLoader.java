@@ -1,10 +1,13 @@
 package com.ryderbelserion.fusion.loader;
 
+import com.ryderbelserion.fusion.loader.enums.PlatformType;
 import com.ryderbelserion.fusion.loader.exceptions.DependencyException;
+import com.ryderbelserion.fusion.loader.interfaces.AbstractFusionLoader;
 import com.ryderbelserion.fusion.loader.objects.RemoteDependency;
 import com.ryderbelserion.fusion.loader.objects.RemoteRelocator;
 import com.ryderbelserion.fusion.loader.objects.RemoteRepository;
 import com.ryderbelserion.fusion.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.fusion.loader.objects.reflection.PathAppender;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import java.io.IOException;
@@ -23,17 +26,22 @@ public final class FusionLoader {
     private final List<RemoteRepository> repositories = new ArrayList<>();
     private final List<RemoteDependency> dependencies = new ArrayList<>();
 
+    private final AbstractFusionLoader loader;
+    private final PlatformType platformType;
     private final RemoteRelocator relocator;
+    private final PathAppender appender;
     private final String userAgent;
     private final Logger logger;
     private final Path path;
 
-    public FusionLoader(final Path path, final String userAgent) {
-        this.path = path.resolve(".libs");
-        this.logger = Logger.getLogger(userAgent);
-        this.userAgent = userAgent;
+    public FusionLoader(final AbstractFusionLoader fusion) {
+        this.loader = fusion;
+        this.logger = Logger.getLogger(this.userAgent = fusion.getUserAgent());
+        this.path = fusion.getCache();
+        this.platformType = fusion.getType();
 
         this.relocator = new RemoteRelocator();
+        this.appender = new PathAppender();
     }
 
     public void init() {
@@ -63,6 +71,18 @@ public final class FusionLoader {
                     this.logger.info("Path %s has successfully been downloaded!".formatted(path));
 
                     remapDependency(dependency, path);
+
+                    switch (this.platformType) {
+                        case velocity -> this.loader.addClassPath(path);
+
+                        case generic, paper -> {
+                            try {
+                                this.appender.append(path.toUri().toURL());
+                            } catch (final Throwable exception) {
+                                this.logger.severe("Failed to append %s to the class path with reason %s.".formatted(path, exception.getMessage()));
+                            }
+                        }
+                    }
                 }
             }
         }

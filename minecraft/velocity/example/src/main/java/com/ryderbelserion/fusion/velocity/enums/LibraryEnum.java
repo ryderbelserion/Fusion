@@ -18,7 +18,9 @@ public enum LibraryEnum {
             "laser-velocity",
             "1.7.0",
             "af1ffcce576740cc536df00b144dcc8a037a21155309ade336474c7a76f55d79",
-            "laser-velocity.jar"
+            "laser-velocity.jar",
+            "laser-velocity-remapped",
+            ParseUtils.of("com{}ryderbelserion{}fusion{}libs{}laser", "com.ryderbelserion.laser")
     ),
     laser_paper(
             "com{}ryderbelserion{}laser",

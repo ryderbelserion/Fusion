@@ -3,6 +3,10 @@ package com.ryderbelserion.fusion.velocity;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
+import com.ryderbelserion.fusion.loader.FusionLoader;
+import com.ryderbelserion.fusion.loader.enums.PlatformType;
+import com.ryderbelserion.fusion.loader.interfaces.AbstractFusionLoader;
+import com.velocitypowered.api.plugin.PluginManager;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
@@ -10,16 +14,22 @@ import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 
 @NullMarked
-public final class FusionVelocity extends FusionKyori<Audience> {
+public final class FusionVelocity extends FusionKyori<Audience> implements AbstractFusionLoader {
 
+    private final PluginManager pluginManager;
     private final ComponentLogger logger;
+    private final FusionLoader loader;
     private final String namespace;
+    private final Object plugin;
 
-    public FusionVelocity(final String namespace, final ComponentLogger logger, final Path path) {
+    public FusionVelocity(final PluginManager pluginManager, final Object plugin, final String namespace, final ComponentLogger logger, final Path path) {
         super(path);
 
+        this.plugin = plugin;
         this.logger = logger;
         this.namespace = namespace;
+        this.pluginManager = pluginManager;
+        this.loader = new FusionLoader(this);
     }
 
     @Override
@@ -66,5 +76,29 @@ public final class FusionVelocity extends FusionKyori<Audience> {
     @Override
     public String papi(final Audience sender, final String message) {
         return message;
+    }
+
+    @Override
+    public void addClassPath(final Path path) {
+        this.pluginManager.addToClasspath(this.plugin, path);
+    }
+
+    @Override
+    public Path getCache() {
+        return this.path.resolve(".libs");
+    }
+
+    @Override
+    public String getUserAgent() {
+        return this.namespace;
+    }
+
+    @Override
+    public PlatformType getType() {
+        return PlatformType.velocity;
+    }
+
+    public FusionLoader getLoader() {
+        return this.loader;
     }
 }
