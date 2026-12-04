@@ -19,15 +19,15 @@ listOf(
     "minecraft/paper" to "paper",
     "minecraft/kyori" to "kyori",
 
-    "standalone/addons/weeb-addon" to "weeb-addon-example",
-    "standalone/addons" to "addons",
-
     "standalone/files" to "files",
     "standalone/core" to "core",
 
+    // addons processor
+    "modules/runtime/addons/weeb-addon" to "weeb-addon-example",
+    "modules/runtime/addons" to "addons",
     // annotation processor
     "modules/runtime/processor" to "processor",
-    // core plugin
+    // runtime processor
     "modules/runtime/loader" to "loader",
 
     //"hytale" to "hytale",
