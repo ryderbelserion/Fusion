@@ -1,9 +1,9 @@
 package com.ryderbelserion.fusion.velocity.loader;
 
-import com.ryderbelserion.fusion.loader.FusionLoader;
-import com.ryderbelserion.fusion.loader.enums.PlatformType;
-import com.ryderbelserion.fusion.loader.interfaces.AbstractFusionLoader;
-import com.ryderbelserion.fusion.loader.objects.RemoteRepository;
+import com.ryderbelserion.fusion.paper.loader.FusionLoader;
+import com.ryderbelserion.fusion.paper.loader.enums.PlatformType;
+import com.ryderbelserion.fusion.paper.loader.interfaces.AbstractFusionLoader;
+import com.ryderbelserion.fusion.paper.loader.objects.RemoteRepository;
 import com.ryderbelserion.fusion.velocity.enums.LibraryEnum;
 import com.velocitypowered.api.plugin.PluginManager;
 

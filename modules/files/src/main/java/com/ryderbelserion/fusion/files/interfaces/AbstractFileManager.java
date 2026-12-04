@@ -1,6 +1,6 @@
 package com.ryderbelserion.fusion.files.interfaces;
 
-import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.files.exceptions.CustomException;

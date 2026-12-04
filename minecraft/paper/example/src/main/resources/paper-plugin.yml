@@ -1,5 +1,5 @@
 name: 'Fusion'
-main: 'com.ryderbelserion.fusion.Fusion'
+main: 'com.ryderbelserion.fusion.paper.Fusion'
 
 version: '1.0.0'
 api-version: '1.21.11'

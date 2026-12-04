@@ -1,7 +1,7 @@
 package com.ryderbelserion.fusion.impl;
 
-import com.ryderbelserion.fusion.config.ConfigBuilder;
-import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.paper.config.ConfigBuilder;
+import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.impl.keys.RootKeys;
 import com.ryderbelserion.fusion.impl.objects.ConfigProvider;
 import org.spongepowered.configurate.loader.HeaderMode;

@@ -1,8 +1,8 @@
 package com.ryderbelserion.fusion.velocity.enums;
 
-import com.ryderbelserion.fusion.loader.objects.RemoteDependency;
-import com.ryderbelserion.fusion.loader.objects.artifact.DefaultArtifact;
-import com.ryderbelserion.fusion.loader.utils.ParseUtils;
+import com.ryderbelserion.fusion.paper.loader.objects.RemoteDependency;
+import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.fusion.paper.loader.utils.ParseUtils;
 import com.ryderbelserion.fusion.velocity.Fusion;
 import com.ryderbelserion.fusion.velocity.loader.LibraryManager;
 import me.lucko.jarrelocator.Relocation;

@@ -3,7 +3,7 @@ package com.ryderbelserion.fusion.core;
 import com.ryderbelserion.fusion.api.FusionApi;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.api.FusionProvider;
-import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
