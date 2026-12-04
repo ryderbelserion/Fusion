@@ -43,7 +43,7 @@ public enum LibraryEnum {
 
     private final LibraryManager loader = this.fusion.getManager();
 
-    private final Path source = this.loader.getPath();
+    private final Path source = this.loader.getParent();
 
     private final List<Relocation> relocations;
     private final RemoteDependency dependency;

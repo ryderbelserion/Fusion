@@ -7,6 +7,7 @@ project.group = "${rootProject.group}.velocity"
 
 dependencies {
     api(project(":fusion-velocity"))
+    api(project(":fusion-loader"))
 
     compileOnly(libs.laser.velocity)
 }

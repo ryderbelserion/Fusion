@@ -10,6 +10,7 @@ import com.ryderbelserion.fusion.loader.objects.artifact.DefaultArtifact;
 import com.ryderbelserion.fusion.loader.objects.reflection.PathAppender;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,13 +33,16 @@ public final class FusionLoader {
     private final PathAppender appender;
     private final String userAgent;
     private final Logger logger;
+    private @Nullable final Object plugin;
     private final Path path;
 
-    public FusionLoader(final AbstractFusionLoader fusion) {
-        this.loader = fusion;
-        this.logger = Logger.getLogger(this.userAgent = fusion.getUserAgent());
-        this.path = fusion.getCache();
-        this.platformType = fusion.getType();
+    public FusionLoader(final AbstractFusionLoader loader, @Nullable final Object plugin) {
+        this.loader = loader;
+        this.logger = Logger.getLogger(this.userAgent = this.loader.getUserAgent());
+        this.plugin = plugin;
+
+        this.path = this.loader.getCache();
+        this.platformType = this.loader.getType();
 
         this.relocator = new RemoteRelocator();
         this.appender = new PathAppender();
@@ -61,26 +65,32 @@ public final class FusionLoader {
 
                 final Path path = artifact.getPath();
 
-                if (Files.exists(path)) {
+                if (!Files.exists(path)) {
+                    if (!index.download(dependency, this.userAgent)) {
+                        this.logger.warning("Path %s has failed to download!".formatted(path));
+                    } else {
+                        this.logger.info("Path %s has successfully been downloaded!".formatted(path));
+                    }
+                } else {
                     this.logger.info("Path %s already has been downloaded!".formatted(path));
-
-                    continue;
                 }
 
-                if (index.download(dependency, this.userAgent)) {
-                    this.logger.info("Path %s has successfully been downloaded!".formatted(path));
+                remapDependency(dependency, path);
 
-                    remapDependency(dependency, path);
+                switch (this.platformType) {
+                    case velocity -> {
+                        if (this.plugin == null) {
+                            this.loader.addClassPath(path);
+                        } else {
+                            this.loader.addClassPath(this.plugin, path);
+                        }
+                    }
 
-                    switch (this.platformType) {
-                        case velocity -> this.loader.addClassPath(path);
-
-                        case generic, paper -> {
-                            try {
-                                this.appender.append(path.toUri().toURL());
-                            } catch (final Throwable exception) {
-                                this.logger.severe("Failed to append %s to the class path with reason %s.".formatted(path, exception.getMessage()));
-                            }
+                    case generic, paper -> {
+                        try {
+                            this.appender.append(path.toUri().toURL());
+                        } catch (final Throwable exception) {
+                            this.logger.severe("Failed to append %s to the class path with reason %s.".formatted(path, exception.getMessage()));
                         }
                     }
                 }
