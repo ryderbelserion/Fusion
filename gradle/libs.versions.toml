@@ -42,7 +42,9 @@ tinylog = "2.8.1" # https://tinylog.org/getting-started/
 
 laser = "1.7.0" # https://github.com/ryderbelserion/Laser
 
+relocator = "1.8" # https://github.com/lucko/jar-relocator
 gson = "2.15.0" # https://github.com/google/gson
+asm = "9.11.1" # https://gitlab.ow2.org/asm/asm
 
 #### Publishing Link
 url = "https://repo.crazycrew.us/releases"
@@ -109,6 +111,16 @@ tinylog-api = { module = "org.tinylog:tinylog-api", version.ref = "tinylog" }
 
 # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
 velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+
+## Runtime Loader
+# https://github.com/lucko/jar-relocator
+relocator = { module = "me.lucko:jar-relocator", version.ref = "relocator" }
+
+# https://github.com/google/gson
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+
+# https://gitlab.ow2.org/asm/asm
+asm = { module = "org.ow2.asm:asm-commons", version.ref = "asm" }
 [bundles]
 adventure = [
     "kyori-legacy",

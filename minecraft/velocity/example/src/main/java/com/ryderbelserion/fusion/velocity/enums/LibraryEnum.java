@@ -1,11 +1,14 @@
 package com.ryderbelserion.fusion.velocity.enums;
 
-import com.ryderbelserion.fusion.runtime.objects.other.RemoteDependency;
-import com.ryderbelserion.fusion.runtime.objects.other.artifact.DefaultArtifact;
+import com.ryderbelserion.fusion.loader.objects.RemoteDependency;
+import com.ryderbelserion.fusion.loader.objects.artifact.DefaultArtifact;
+import com.ryderbelserion.fusion.loader.utils.ParseUtils;
 import com.ryderbelserion.fusion.velocity.Fusion;
-import com.ryderbelserion.fusion.velocity.loader.LibraryLoader;
+import com.ryderbelserion.fusion.velocity.loader.LibraryManager;
+import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
+import java.util.List;
 
 @NullMarked
 public enum LibraryEnum {
@@ -29,17 +32,30 @@ public enum LibraryEnum {
             "HikariCP",
             "7.1.0",
             "2be45c641b841e81df87292e181f2c203500c5f0e9a1676f135927387f3cf40b",
-            "hikari-cp.jar"
+            "hikari-cp.jar",
+            "hikari-cp-remapped.jar",
+            ParseUtils.of("com{}ryderbelserion{}fusion{}libs{}hikari", "com.zaxxer.hikari")
     );
 
     private final Fusion fusion = Fusion.getFusion();
 
-    private final LibraryLoader loader = this.fusion.getLoader();
+    private final LibraryManager loader = this.fusion.getManager();
 
+    private final Path source = this.loader.getPath();
+
+    private final List<Relocation> relocations;
     private final RemoteDependency dependency;
+    private final Path remappedPath;
     private final Path path;
 
-    LibraryEnum(final String groupId, final String artifactId, final String version, final String checksum, final String artifactName) {
+    LibraryEnum(final String groupId,
+                final String artifactId,
+                final String version,
+                final String checksum,
+                final String artifactName,
+                final String remappedName,
+                final Relocation... relocations
+                ) {
         this.dependency = new RemoteDependency(new DefaultArtifact(
                 artifactName,
                 groupId,
@@ -53,12 +69,29 @@ public enum LibraryEnum {
                         ),
                 checksum,
                 version,
-                this.path = this.loader.getFusionLibrary().getPath().resolve(artifactName)
+                this.remappedPath = this.source.resolve(remappedName),
+                this.path = this.source.resolve(artifactName),
+                this.relocations = List.of(relocations)
         ));
+    }
+
+    LibraryEnum(
+            final String groupId,
+            final String artifactId,
+            final String version,
+            final String checksum,
+            final String artifactName,
+            final Relocation... relocations
+    ) {
+        this(groupId, artifactId, version, checksum, artifactName, artifactName, relocations);
     }
 
     public String replaceEscapes(final String value) {
         return value.replace("{}", ".");
+    }
+
+    public List<Relocation> getRelocations() {
+        return this.relocations;
     }
 
     public RemoteDependency getDependency() {
@@ -67,6 +100,10 @@ public enum LibraryEnum {
 
     public String getVersion() {
         return this.dependency.getVersion();
+    }
+
+    public Path getRemappedPath() {
+        return this.remappedPath;
     }
 
     public Path getPath() {

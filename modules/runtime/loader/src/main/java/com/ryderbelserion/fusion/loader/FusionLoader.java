@@ -2,15 +2,19 @@ package com.ryderbelserion.fusion.loader;
 
 import com.ryderbelserion.fusion.loader.exceptions.DependencyException;
 import com.ryderbelserion.fusion.loader.objects.RemoteDependency;
+import com.ryderbelserion.fusion.loader.objects.RemoteRelocator;
 import com.ryderbelserion.fusion.loader.objects.RemoteRepository;
 import com.ryderbelserion.fusion.loader.objects.artifact.DefaultArtifact;
+import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 @NullMarked
@@ -19,6 +23,7 @@ public final class FusionLoader {
     private final List<RemoteRepository> repositories = new ArrayList<>();
     private final List<RemoteDependency> dependencies = new ArrayList<>();
 
+    private final RemoteRelocator relocator;
     private final String userAgent;
     private final Logger logger;
     private final Path path;
@@ -27,6 +32,8 @@ public final class FusionLoader {
         this.path = path.resolve(".libs");
         this.logger = Logger.getLogger(userAgent);
         this.userAgent = userAgent;
+
+        this.relocator = new RemoteRelocator();
     }
 
     public void init() {
@@ -54,6 +61,8 @@ public final class FusionLoader {
 
                 if (index.download(dependency, this.userAgent)) {
                     this.logger.info("Path %s has successfully been downloaded!".formatted(path));
+
+                    remapDependency(dependency, path);
                 }
             }
         }
@@ -73,6 +82,38 @@ public final class FusionLoader {
 
     public void addDependency(final RemoteDependency dependency) {
         this.dependencies.add(dependency);
+    }
+
+    private Path remapDependency(final RemoteDependency dependency, final Path path) {
+        final DefaultArtifact artifact = dependency.getArtifact();
+
+        final List<Relocation> rules = new ArrayList<>(artifact.getRelocations());
+
+        if (rules.isEmpty()) {
+            return path;
+        }
+
+        final Path remappedPath = artifact.getRemappedPath();
+
+        if (Files.exists(remappedPath)) {
+            return remappedPath;
+        }
+
+        final Map<String, String> mappings = new HashMap<>();
+
+        for (final Relocation relocation : rules) {
+            mappings.put(relocation.getPattern(), relocation.getRelocatedPattern());
+        }
+
+        try {
+            this.relocator.relocate(path, remappedPath, mappings);
+
+            this.logger.info("Successfully remapped %s to %s!".formatted(path, remappedPath));
+
+            return remappedPath;
+        } catch (final IOException exception) {
+            return path;
+        }
     }
 
     public List<RemoteDependency> getDependencies() {

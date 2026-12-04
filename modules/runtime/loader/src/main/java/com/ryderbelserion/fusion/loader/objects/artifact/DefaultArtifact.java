@@ -1,29 +1,41 @@
 package com.ryderbelserion.fusion.loader.objects.artifact;
 
 import com.ryderbelserion.fusion.loader.exceptions.DependencyException;
+import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
+import java.util.List;
 
 @NullMarked
 public final class DefaultArtifact {
 
+    private final List<Relocation> relocations;
     private final String artifactName;
     private final String artifactUrl;
     private final String artifact;
     private final byte[] checksum;
     private final String version;
+
+    private final Path remappedPath;
     private final Path path;
 
-    public DefaultArtifact(final String artifactName, final String artifact, final String artifactUrl, final String checksum, final String version, final Path path) {
+    public DefaultArtifact(final String artifactName, final String artifact, final String artifactUrl, final String checksum, final String version, final Path remappedPath, final Path path, final List<Relocation> relocations) {
+        this.relocations = relocations;
         this.artifactName = artifactName;
         this.artifactUrl = artifactUrl;
         this.artifact = artifact;
         this.checksum = HexFormat.of().parseHex(checksum);
         this.version = version;
+
+        this.remappedPath = remappedPath;
         this.path = path;
+    }
+
+    public List<Relocation> getRelocations() {
+        return this.relocations;
     }
 
     public String getArtifactName() {
@@ -56,6 +68,10 @@ public final class DefaultArtifact {
 
     public String getVersion() {
         return this.version;
+    }
+
+    public Path getRemappedPath() {
+        return this.remappedPath;
     }
 
     public Path getPath() {

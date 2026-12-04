@@ -1,5 +1,6 @@
 package com.ryderbelserion.fusion.loader.utils;
 
+import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NonNull;
 import java.util.Map;
 
@@ -34,5 +35,9 @@ public class ParseUtils {
         }
 
         return content;
+    }
+
+    public static Relocation of(final String id, final String pattern) {
+        return new Relocation(pattern, id.replace("{}", "."));
     }
 }
