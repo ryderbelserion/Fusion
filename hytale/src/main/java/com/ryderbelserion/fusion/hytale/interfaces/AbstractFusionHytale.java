@@ -6,7 +6,7 @@ import org.jspecify.annotations.NullMarked;
 import java.util.Map;
 
 @NullMarked
-public interface IFusionHytale {
+public interface AbstractFusionHytale {
 
     Message asMessage(final IMessageReceiver receiver, final String message, final Map<String, String> placeholders);
 

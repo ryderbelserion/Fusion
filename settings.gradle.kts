@@ -12,14 +12,16 @@ plugins {
 rootProject.name = "Fusion"
 
 listOf(
+    // example plugins
     "minecraft/velocity/example" to "velocity-example",
     "minecraft/paper/example" to "paper-example",
 
+    // platform modules
     "minecraft/velocity" to "velocity",
     "minecraft/paper" to "paper",
-    "minecraft/kyori" to "kyori",
 
-    "standalone/core" to "core",
+    // kyori module
+    "minecraft/kyori" to "kyori",
 
     // addons example
     "modules/runtime/addons/weeb-addon" to "weeb-addon-example",
@@ -33,7 +35,15 @@ listOf(
     // file processor
     "modules/files" to "files",
 
-    //"hytale" to "hytale",
+    // just because
+    "minecraft" to "minecraft",
+    "modules" to "modules",
+
+    // hytale modules
+    "hytale" to "hytale",
+
+    // root modules
+    "core" to "core",
     "api" to "api"
 ).forEach {
     includeProject(it.first, it.second)

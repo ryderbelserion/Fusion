@@ -9,7 +9,7 @@ import com.hypixel.hytale.server.core.plugin.PluginManager;
 import com.hypixel.hytale.server.core.receiver.IMessageReceiver;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.hytale.interfaces.IFusionHytale;
+import com.ryderbelserion.fusion.hytale.interfaces.AbstractFusionHytale;
 import com.ryderbelserion.fusion.hytale.utils.ColorUtils;
 import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jspecify.annotations.NullMarked;
@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @NullMarked
-public class FusionHytale extends FusionKyori<IMessageReceiver> implements IFusionHytale {
+public class FusionHytale extends FusionKyori<IMessageReceiver> implements AbstractFusionHytale {
 
     private final HytaleLogger logger;
     private final JavaPlugin plugin;
