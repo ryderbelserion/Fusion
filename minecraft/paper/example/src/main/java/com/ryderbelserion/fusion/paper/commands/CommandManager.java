@@ -14,7 +14,7 @@ public class CommandManager {
     private final Fusion fusion;
 
     public CommandManager(final Fusion fusion) {
-        this.registry = new PaperCommandRegistry(fusion.getLoader());
+        this.registry = new PaperCommandRegistry(fusion);
         this.fusion = fusion;
     }
 

@@ -9,8 +9,6 @@ import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.core.api.registry.message.adapter.YamlMessageAdapter;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
-import com.ryderbelserion.fusion.paper.loader.FusionBootstrap;
-import com.ryderbelserion.fusion.paper.loader.LibraryManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -18,57 +16,44 @@ import org.spongepowered.configurate.serialize.SerializationException;
 import java.nio.file.Path;
 import java.util.List;
 
-public class Fusion implements FusionBootstrap {
-
-    private final JavaPlugin plugin;
-    private final Path path;
-
-    private LibraryManager libraryManager;
+public class Fusion extends JavaPlugin {
+    
     private FusionPaper fusion;
-
-    public Fusion(final JavaPlugin plugin) {
-        this.plugin = plugin;
-        this.path = this.plugin.getDataPath();
-    }
-
-    @Override
-    public void onLoad() {
-        this.libraryManager = new LibraryManager(this.path, this);
-        this.libraryManager.init();
-    }
 
     @Override
     public void onEnable() {
-        this.fusion = new FusionPaper(this.plugin);
+        final Path path = getDataPath();
+        
+        this.fusion = new FusionPaper(this);
         this.fusion.init();
 
         final FileManager fileManager = this.fusion.getFileManager();
 
         new ConfigManager(this.fusion, path).init();
 
-        fileManager.addFolder(this.path.resolve("crates"), FileType.YAML)
-                .addFile(this.path.resolve("guis").resolve("test.yml"), FileType.YAML, consumer -> consumer.addAction(FileAction.EXTRACT_FROM_FOLDER))
-                .addFolder(this.path.resolve("locale"), "velocity", FileType.YAML)
-                .addFolder(this.path.resolve("discord"), FileType.YAML)
+        fileManager.addFolder(path.resolve("crates"), FileType.YAML)
+                .addFile(path.resolve("guis").resolve("test.yml"), FileType.YAML, consumer -> consumer.addAction(FileAction.EXTRACT_FROM_FOLDER))
+                .addFolder(path.resolve("locale"), "velocity", FileType.YAML)
+                .addFolder(path.resolve("discord"), FileType.YAML)
                 .extractFolder("icons", "velocity", FileType.PNG, path)
                 .extractFile("velocity/config.yml", path.resolve("config.yml"))
-                .addFile(this.path.resolve("config.yml"), "velocity", FileType.YAML)
-                .addFile(this.path.resolve("test.yml"), FileType.YAML);
+                .addFile(path.resolve("config.yml"), "velocity", FileType.YAML)
+                .addFile(path.resolve("test.yml"), FileType.YAML);
 
-        fileManager.getYamlFile(this.path.resolve("config.yml")).ifPresent(customFile -> {
+        fileManager.getYamlFile(path.resolve("config.yml")).ifPresent(customFile -> {
             final CommentedConfigurationNode node = customFile.getConfig();
 
             this.fusion.log(Level.warn, "Node: %s, %s", node.node("test").getBoolean(false), node.node("beans").getBoolean(true));
         });
 
-        fileManager.getFilesByPath(this.path.resolve("crates"), ".yml").forEach(parent -> {
+        fileManager.getFilesByPath(path.resolve("crates"), ".yml").forEach(parent -> {
             fileManager.getYamlFile(parent).ifPresent(customFile -> {
                 this.fusion.log(Level.warn, "Crate Type: %s", customFile.read("CSGO", "Crate", "CrateType"));
                 this.fusion.log(Level.warn, "Custom File: %s", customFile.getPrettyName());
             });
         });
 
-        fileManager.getYamlFile(this.path.resolve("locale").resolve("de-DE.yml")).ifPresent(customFile -> {
+        fileManager.getYamlFile(path.resolve("locale").resolve("de-DE.yml")).ifPresent(customFile -> {
             final CommentedConfigurationNode node = customFile.getConfig();
 
             this.fusion.log(Level.warn, "Node: %s", customFile.read("{prefix}<yellow>Das Plugin wurde neu geladen.", "messages", "reload-plugin"));
@@ -82,7 +67,7 @@ public class Fusion implements FusionBootstrap {
                 "test.yml"
         ).forEach(input -> fileManager.extractFile(input, path.resolve("examples").resolve("test.yml")));
 
-        fileManager.getYamlFile(this.path.resolve("test.yml")).ifPresent(customFile -> {
+        fileManager.getYamlFile(path.resolve("test.yml")).ifPresent(customFile -> {
             final CommentedConfigurationNode configuration = customFile.getConfig().node("Locations");
 
             try {
@@ -97,19 +82,14 @@ public class Fusion implements FusionBootstrap {
             }
         });
 
-        fileManager.saveFile(this.path.resolve("test.yml"));
+        fileManager.saveFile(path.resolve("test.yml"));
 
         new CommandManager(this).init();
     }
 
     @Override
     public void onDisable() {
-        this.libraryManager.stop();
-    }
 
-    @Override
-    public JavaPlugin getLoader() {
-        return this.fusion.getPlugin();
     }
 
     public @NonNull final FusionPaper getFusion() {

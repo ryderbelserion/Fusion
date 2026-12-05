@@ -1,5 +1,5 @@
 name: 'Fusion'
-main: 'com.ryderbelserion.fusion.paper.FusionPlugin'
+main: 'com.ryderbelserion.fusion.paper.Fusion'
 
 version: '1.0.0'
 api-version: '26.3'

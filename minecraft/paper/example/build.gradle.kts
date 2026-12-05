@@ -5,8 +5,6 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    implementation(project(":fusion-loader"))
-
     api(project(":fusion-paper"))
 
     compileOnly(libs.bundles.shared)
@@ -29,7 +27,6 @@ tasks {
         archiveFileName.set("fusion-bukkit.jarinjar")
 
         listOf(
-            "me.lucko.jarrelocator",
             "org.spongepowered",
             "org.objectweb",
             "org.jspecify",

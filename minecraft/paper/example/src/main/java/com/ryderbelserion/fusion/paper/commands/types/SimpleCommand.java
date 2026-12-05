@@ -15,18 +15,15 @@ import com.ryderbelserion.laser.core.api.annotations.other.Permission;
 import com.ryderbelserion.laser.core.enums.PermissionMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemType;
-import org.bukkit.plugin.java.JavaPlugin;
 
 @Tree(value = "fusion", desc = "The base command for Fusion!")
 @Permission(permission = "fusion.use", description = "The base command for Fusion!", mode = PermissionMode.TRUE)
 public class SimpleCommand extends AbstractCommand {
 
-    private final JavaPlugin plugin;
     private final Fusion fusion;
 
     public SimpleCommand(final Fusion fusion) {
         this.fusion = fusion;
-        this.plugin = this.fusion.getLoader();
 
         addBranch(new ReloadCommand(fusion));
 
@@ -37,7 +34,7 @@ public class SimpleCommand extends AbstractCommand {
     @Flower
     public void execute(Player player) {
         final PaginatedGui gui = PaginatedGui.gui(
-                this.plugin,
+                this.fusion,
                 player,
                 "<red>Example Gui",
                 4

@@ -22,12 +22,10 @@ public class ReloadCommand {
 
     private final FusionPaper paper;
     private final Fusion fusion;
-    private final JavaPlugin plugin;
 
     public ReloadCommand(@NonNull final Fusion fusion) {
         this.fusion = fusion;
         this.paper = this.fusion.getFusion();
-        this.plugin = this.fusion.getLoader();
     }
 
     @Leaf(value = "reload", desc = "Reloads the plugin!")
@@ -62,6 +60,6 @@ public class ReloadCommand {
 
         final FileManager fileManager = this.paper.getFileManager();
 
-        fileManager.refresh(false).addFile(this.plugin.getDataPath().resolve("guis").resolve("test.yml"), FileType.YAML);
+        fileManager.refresh(false).addFile(this.fusion.getDataPath().resolve("guis").resolve("test.yml"), FileType.YAML);
     }
 }
