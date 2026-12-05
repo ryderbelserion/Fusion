@@ -6,8 +6,10 @@ import com.ryderbelserion.fusion.files.exceptions.CustomException;
 import com.ryderbelserion.fusion.files.interfaces.AbstractCustomFile;
 import com.ryderbelserion.fusion.files.interfaces.AbstractFileManager;
 import com.ryderbelserion.fusion.files.objects.FileData;
+import com.ryderbelserion.fusion.files.types.LogCustomFile;
 import com.ryderbelserion.fusion.files.types.YamlCustomFile;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
@@ -19,6 +21,9 @@ import java.util.function.Predicate;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 @NullMarked
 public class FileManager extends AbstractFileManager<FileManager> {
@@ -57,7 +62,8 @@ public class FileManager extends AbstractFileManager<FileManager> {
         AbstractCustomFile<?, ?> customFile = null;
 
         switch (fileType) {
-            case YAML -> customFile = new YamlCustomFile(this, new FileData(path, fileType));
+            case YAML -> customFile = buildYamlFile(path);
+            case LOG -> customFile = buildLogFile(path);
         }
 
         if (customFile == null) {
@@ -131,6 +137,83 @@ public class FileManager extends AbstractFileManager<FileManager> {
     @Override
     public <V extends AbstractCustomFile<?, ?>> Optional<V> getFile(final Path path) {
         return Optional.ofNullable((V) this.files.get(path));
+    }
+
+    @Override
+    public FileManager compressFolder(final Path path, final String content) {
+        if (!Files.exists(path)) return this;
+        if (!Files.isDirectory(path)) return this;
+
+        final Path target = this.path.resolve(asString(path, content));
+
+        try (final ZipOutputStream output = new ZipOutputStream(Files.newOutputStream(target)); final Stream<Path> values = Files.walk(path)) {
+            final List<Path> entries = values.filter(key -> !Files.isDirectory(key)).toList();
+
+            for (final Path entry : entries) {
+                if (Files.size(entry) <= 0L) continue;
+
+                final ZipEntry zipEntry = new ZipEntry(entry.toString());
+
+                output.putNextEntry(zipEntry);
+
+                Files.copy(entry, output);
+
+                output.closeEntry();
+            }
+        } catch (final IOException exception) {
+            throw new CustomException("Failed to compress folder %s".formatted(path), exception);
+        }
+
+        return this;
+    }
+
+    @Override
+    public FileManager compressFile(final Path path, @Nullable final Path folder, final String content) {
+        if (!Files.exists(path)) return this;
+
+        long size;
+
+        try {
+            size = Files.size(path);
+        } catch (final Exception exception) {
+            throw new CustomException("Failed to calculate file size for %s".formatted(path), exception);
+        }
+
+        if (size <= 0L) return this;
+
+        final String builder = asString(path, content);
+
+        final Path target = folder == null ? this.path : folder.resolve(builder);
+
+        try (final ZipOutputStream output = new ZipOutputStream(Files.newOutputStream(target))) {
+            final ZipEntry entry = new ZipEntry(path.getFileName().toString());
+
+            output.putNextEntry(entry);
+
+            Files.copy(path, output);
+
+            output.closeEntry();
+        } catch (final Exception exception) {
+            throw new CustomException("Failed to compress %s".formatted(path), exception);
+        }
+
+        return this;
+    }
+
+    @Override
+    public FileManager writeFile(final Path path, final String content) {
+        try {
+            Files.writeString(path, content, StandardOpenOption.APPEND);
+        } catch (final IOException exception) {
+            throw new CustomException("Failed to write %s to %s".formatted(content, path), exception);
+        }
+
+        return this;
+    }
+
+    @Override
+    public final int getDirectorySize(final Path path, final String extension) {
+        return getFilesByPath(path, extension).size();
     }
 
     @Override
@@ -318,5 +401,10 @@ public class FileManager extends AbstractFileManager<FileManager> {
     @Override
     public final YamlCustomFile buildYamlFile(final Path path) {
         return new YamlCustomFile(this, new FileData(path, FileType.YAML));
+    }
+
+    @Override
+    public LogCustomFile buildLogFile(final Path path) {
+        return new LogCustomFile(this, new FileData(path, FileType.LOG));
     }
 }

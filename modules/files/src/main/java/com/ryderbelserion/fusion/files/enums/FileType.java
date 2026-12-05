@@ -23,7 +23,11 @@ public enum FileType {
     /**
      * Files with the extension .png
      */
-    PNG(".png");
+    PNG(".png"),
+    /**
+     * Files with the extension .log
+     */
+    LOG(".log");
 
     private final String extension;
 

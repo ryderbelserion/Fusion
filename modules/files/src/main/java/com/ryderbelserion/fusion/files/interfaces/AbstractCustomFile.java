@@ -40,6 +40,15 @@ public abstract class AbstractCustomFile<L, N> {
 
     public abstract void saveConfig() throws IOException;
 
+    // only used for log custom file.
+    public void saveConfig(final String content) {
+        try {
+            saveConfig();
+        } catch (final IOException ignored) {
+
+        }
+    }
+
     public final boolean hasAction(final FileAction action) {
         return this.actions.contains(action);
     }

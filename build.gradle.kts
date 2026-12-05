@@ -3,7 +3,7 @@ plugins {
 }
 
 rootProject.group = "com.ryderbelserion.fusion"
-rootProject.version = "4.74.0"
+rootProject.version = "4.75.0"
 
 tasks.register("publishLocally") {
     description = "Publishes the library to the local repository!"

@@ -1,20 +1,25 @@
 package com.ryderbelserion.fusion.files.interfaces;
 
-import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.files.exceptions.CustomException;
+import com.ryderbelserion.fusion.files.types.LogCustomFile;
 import com.ryderbelserion.fusion.files.types.YamlCustomFile;
 import com.ryderbelserion.fusion.impl.FusionConfig;
 import com.ryderbelserion.fusion.impl.keys.RootKeys;
 import com.ryderbelserion.fusion.impl.objects.ConfigProvider;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import java.io.IOException;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -80,7 +85,13 @@ public abstract class AbstractFileManager<I> {
 
     public abstract YamlCustomFile buildYamlFile(final Path path);
 
+    public abstract LogCustomFile buildLogFile(final Path path);
+
     public Optional<YamlCustomFile> getYamlFile(final Path path) {
+        return getFile(path);
+    }
+
+    public Optional<LogCustomFile> getLogFile(final Path path) {
         return getFile(path);
     }
 
@@ -102,6 +113,26 @@ public abstract class AbstractFileManager<I> {
 
     public final String parseFolder(final String name, final String jarFolder) {
         return jarFolder.isBlank() ? name : name.replace("%s%s".formatted(jarFolder, "/"), "");
+    }
+
+    public abstract I compressFolder(final Path path, final String content);
+
+    public abstract I compressFile(final Path path, @Nullable final Path folder, final String content);
+    
+    public abstract int getDirectorySize(final Path path, final String extension);
+
+    public abstract I writeFile(final Path path, final String content);
+    
+    public I compressFile(final Path path, final String content) {
+        return compressFile(path, null, content);
+    }
+
+    public I compressFile(final Path path, final Path folder) {
+        return compressFile(path, folder, "");
+    }
+
+    public I compressFile(final Path path) {
+        return compressFile(path, null, "");
     }
 
     public final List<String> getFileByNames(final String folder, final Path path, final String extension, final int depth, final boolean removeExtension) {
@@ -145,7 +176,21 @@ public abstract class AbstractFileManager<I> {
         return files;
     }
 
+    public final List<Path> getFilesByPath(final Path path, final List<String> extensions) {
+        return getFilesByPath(path, extensions, this.config.getProperty(RootKeys.recursion_depth));
+    }
+
     public List<Path> getFilesByPath(final Path path, final String extension) {
         return getFilesByPath(path, List.of(extension), this.config.getProperty(RootKeys.recursion_depth));
+    }
+
+    protected String asString(final Path path, final String content) {
+        final StringBuilder builder = new StringBuilder();
+
+        builder.append(LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+
+        if (!content.isEmpty()) builder.append(content);
+
+        return builder.append("-").append(getDirectorySize(path, ".gz")).append(".gz").toString();
     }
 }

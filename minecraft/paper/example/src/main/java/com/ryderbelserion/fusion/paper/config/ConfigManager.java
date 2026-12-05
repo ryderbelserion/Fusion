@@ -1,10 +1,11 @@
 package com.ryderbelserion.fusion.paper.config;
 
 import com.ryderbelserion.fusion.api.enums.Level;
+import com.ryderbelserion.fusion.config.ConfigBuilder;
 import com.ryderbelserion.fusion.paper.config.keys.ConfigKeys;
 import com.ryderbelserion.fusion.paper.config.migration.BeidouMigration;
-import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
-import com.ryderbelserion.fusion.paper.config.properties.objects.interfaces.Property;
+import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import org.spongepowered.configurate.loader.HeaderMode;
 import org.spongepowered.configurate.yaml.enums.NodeStyle;

@@ -1,7 +1,8 @@
 package com.ryderbelserion.fusion.paper.config.migration;
 
+import com.ryderbelserion.fusion.config.migration.MigrationService;
 import com.ryderbelserion.fusion.paper.config.migration.enums.PropertyStorage;
-import com.ryderbelserion.fusion.paper.config.properties.interfaces.IPropertyData;
+import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyData;
 import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 
