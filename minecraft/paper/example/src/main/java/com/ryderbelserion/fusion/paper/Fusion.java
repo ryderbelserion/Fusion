@@ -1,17 +1,16 @@
-package com.ryderbelserion.crazycrates.paper;
+package com.ryderbelserion.fusion.paper;
 
-import com.ryderbelserion.crazycrates.paper.commands.CommandManager;
+import com.ryderbelserion.fusion.paper.commands.CommandManager;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.crazycrates.paper.config.ConfigManager;
+import com.ryderbelserion.fusion.paper.config.ConfigManager;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
 import com.ryderbelserion.fusion.core.api.registry.message.adapter.YamlMessageAdapter;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
-import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.fusion.paper.loader.FusionBootstrap;
-import com.ryderbelserion.crazycrates.paper.loader.LibraryManager;
+import com.ryderbelserion.fusion.paper.loader.LibraryManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;

@@ -7,10 +7,10 @@ tasks {
     shadowJar {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-        mergeServiceFiles()
-
         archiveClassifier.set("")
 
         exclude("META-INF/**")
+
+        mergeServiceFiles()
     }
 }

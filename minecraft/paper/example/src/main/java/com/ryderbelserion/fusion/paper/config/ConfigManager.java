@@ -1,9 +1,8 @@
-package com.ryderbelserion.crazycrates.paper.config;
+package com.ryderbelserion.fusion.paper.config;
 
 import com.ryderbelserion.fusion.api.enums.Level;
-import com.ryderbelserion.crazycrates.paper.config.keys.ConfigKeys;
-import com.ryderbelserion.crazycrates.paper.config.migration.BeidouMigration;
-import com.ryderbelserion.fusion.paper.config.ConfigBuilder;
+import com.ryderbelserion.fusion.paper.config.keys.ConfigKeys;
+import com.ryderbelserion.fusion.paper.config.migration.BeidouMigration;
 import com.ryderbelserion.fusion.paper.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.paper.config.properties.objects.interfaces.Property;
 import com.ryderbelserion.fusion.paper.FusionPaper;

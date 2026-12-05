@@ -19,10 +19,6 @@ tasks {
         archiveClassifier.set("plain")
     }
 
-    shadowJar {
-        archiveClassifier.set("")
-    }
-
     assemble {
         dependsOn(shadowJar)
     }

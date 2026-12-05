@@ -1,7 +1,6 @@
-package com.ryderbelserion.crazycrates.paper.loader;
+package com.ryderbelserion.fusion.paper.loader;
 
-import com.ryderbelserion.crazycrates.paper.enums.LibraryEnum;
-import com.ryderbelserion.fusion.paper.loader.FusionLoader;
+import com.ryderbelserion.fusion.paper.enums.LibraryEnum;
 import com.ryderbelserion.fusion.paper.loader.enums.PlatformType;
 import com.ryderbelserion.fusion.paper.loader.interfaces.AbstractFusionLoader;
 import com.ryderbelserion.fusion.paper.loader.objects.RemoteRepository;

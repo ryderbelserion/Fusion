@@ -1,4 +1,4 @@
-package com.ryderbelserion.crazycrates.paper.commands.types.subs.items;
+package com.ryderbelserion.fusion.paper.commands.types.subs.items;
 
 import com.ryderbelserion.fusion.paper.builders.items.ItemBuilder;
 import com.ryderbelserion.laser.core.api.annotations.Flower;

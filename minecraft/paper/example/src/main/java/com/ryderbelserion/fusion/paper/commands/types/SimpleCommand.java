@@ -1,9 +1,9 @@
-package com.ryderbelserion.crazycrates.paper.commands.types;
+package com.ryderbelserion.fusion.paper.commands.types;
 
-import com.ryderbelserion.crazycrates.paper.Fusion;
-import com.ryderbelserion.crazycrates.paper.commands.types.subs.ReloadCommand;
-import com.ryderbelserion.crazycrates.paper.commands.types.subs.items.ItemCommand;
-import com.ryderbelserion.crazycrates.paper.commands.types.subs.items.SkullCommand;
+import com.ryderbelserion.fusion.paper.Fusion;
+import com.ryderbelserion.fusion.paper.commands.types.subs.ReloadCommand;
+import com.ryderbelserion.fusion.paper.commands.types.subs.items.ItemCommand;
+import com.ryderbelserion.fusion.paper.commands.types.subs.items.SkullCommand;
 import com.ryderbelserion.fusion.paper.builders.gui.enums.GuiBorder;
 import com.ryderbelserion.fusion.paper.builders.gui.enums.GuiState;
 import com.ryderbelserion.fusion.paper.builders.gui.objects.GuiItem;

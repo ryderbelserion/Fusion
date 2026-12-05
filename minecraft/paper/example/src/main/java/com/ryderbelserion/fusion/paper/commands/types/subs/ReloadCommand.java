@@ -1,6 +1,6 @@
-package com.ryderbelserion.crazycrates.paper.commands.types.subs;
+package com.ryderbelserion.fusion.paper.commands.types.subs;
 
-import com.ryderbelserion.crazycrates.paper.Fusion;
+import com.ryderbelserion.fusion.paper.Fusion;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;

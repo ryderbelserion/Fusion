@@ -1,6 +1,6 @@
-package com.ryderbelserion.crazycrates.paper.config.migration.enums;
+package com.ryderbelserion.fusion.paper.config.migration.enums;
 
-import com.ryderbelserion.crazycrates.paper.config.keys.ConfigKeys;
+import com.ryderbelserion.fusion.paper.config.keys.ConfigKeys;
 import com.ryderbelserion.fusion.paper.config.properties.interfaces.IPropertyData;
 import com.ryderbelserion.fusion.paper.config.properties.objects.interfaces.Property;
 import org.spongepowered.configurate.CommentedConfigurationNode;

@@ -1,6 +1,6 @@
-package com.ryderbelserion.crazycrates.paper.config.keys;
+package com.ryderbelserion.fusion.paper.config.keys;
 
-import com.ryderbelserion.crazycrates.paper.config.enums.TestEnum;
+import com.ryderbelserion.fusion.paper.config.enums.TestEnum;
 import com.ryderbelserion.fusion.paper.config.annotations.Alias;
 import com.ryderbelserion.fusion.paper.config.annotations.Comment;
 import com.ryderbelserion.fusion.paper.config.properties.builders.AliasBuilder;

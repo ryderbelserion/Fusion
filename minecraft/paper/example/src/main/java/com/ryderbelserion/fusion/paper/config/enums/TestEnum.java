@@ -1,4 +1,4 @@
-package com.ryderbelserion.crazycrates.paper.config.enums;
+package com.ryderbelserion.fusion.paper.config.enums;
 
 import org.jspecify.annotations.NullMarked;
 

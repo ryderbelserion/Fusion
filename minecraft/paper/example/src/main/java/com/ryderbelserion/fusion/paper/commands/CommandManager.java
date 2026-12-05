@@ -1,7 +1,7 @@
-package com.ryderbelserion.crazycrates.paper.commands;
+package com.ryderbelserion.fusion.paper.commands;
 
-import com.ryderbelserion.crazycrates.paper.Fusion;
-import com.ryderbelserion.crazycrates.paper.commands.types.SimpleCommand;
+import com.ryderbelserion.fusion.paper.Fusion;
+import com.ryderbelserion.fusion.paper.commands.types.SimpleCommand;
 import com.ryderbelserion.laser.core.objects.keys.LaserKey;
 import com.ryderbelserion.laser.paper.PaperCommandRegistry;
 import org.jspecify.annotations.NullMarked;

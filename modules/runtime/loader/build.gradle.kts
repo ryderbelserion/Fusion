@@ -13,9 +13,3 @@ dependencies {
     api(libs.jspecify)
     api(libs.asm)
 }
-
-tasks {
-    shadowJar {
-        archiveClassifier.set("")
-    }
-}

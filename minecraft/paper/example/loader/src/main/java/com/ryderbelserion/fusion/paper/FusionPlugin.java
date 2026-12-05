@@ -6,7 +6,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class FusionPlugin extends JavaPlugin {
 
-    private static final String BOOTSTRAP_CLASS = "com.ryderbelserion.crazycrates.paper.Fusion";
+    private static final String BOOTSTRAP_CLASS = "com.ryderbelserion.fusion.paper.Fusion";
     private static final String JAR_NAME = "fusion-bukkit.jarinjar";
 
     private final FusionBootstrap bootstrap;

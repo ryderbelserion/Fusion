@@ -1,4 +1,4 @@
-package com.ryderbelserion.crazycrates.paper.enums;
+package com.ryderbelserion.fusion.paper.enums;
 
 import com.ryderbelserion.fusion.paper.loader.objects.RemoteDependency;
 import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
