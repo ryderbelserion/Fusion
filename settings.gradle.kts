@@ -13,8 +13,10 @@ rootProject.name = "Fusion"
 
 listOf(
     // example plugins
-    "minecraft/velocity/example" to "velocity-example",
-    "minecraft/paper/example" to "paper-example",
+    // "minecraft/velocity/example" to "velocity-example",
+
+    "minecraft/paper/example/template" to "paper-example-template",
+    "minecraft/paper/example/loader" to "paper-example-loader",
 
     // platform modules
     "minecraft/velocity" to "velocity",
@@ -24,7 +26,7 @@ listOf(
     "minecraft/kyori" to "kyori",
 
     // addons example
-    "modules/runtime/addons/weeb-addon" to "weeb-addon-example",
+    // "modules/runtime/addons/weeb-addon" to "weeb-addon-example",
     // addons processor
     "modules/runtime/addons" to "addons",
     // annotation processor
@@ -40,7 +42,7 @@ listOf(
     "modules" to "modules",
 
     // hytale modules
-    "hytale" to "hytale",
+    // "hytale" to "hytale",
 
     // root modules
     "core" to "core",

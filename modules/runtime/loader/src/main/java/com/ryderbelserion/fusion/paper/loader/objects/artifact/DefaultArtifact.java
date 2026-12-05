@@ -3,7 +3,7 @@ package com.ryderbelserion.fusion.paper.loader.objects.artifact;
 import com.ryderbelserion.fusion.paper.loader.exceptions.DependencyException;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
-import java.nio.file.Path;
+
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
@@ -19,19 +19,13 @@ public final class DefaultArtifact {
     private final byte[] checksum;
     private final String version;
 
-    private final Path remappedPath;
-    private final Path path;
-
-    public DefaultArtifact(final String artifactName, final String artifact, final String artifactUrl, final String checksum, final String version, final Path remappedPath, final Path path, final List<Relocation> relocations) {
+    public DefaultArtifact(final String artifactName, final String artifact, final String artifactUrl, final String checksum, final String version, final List<Relocation> relocations) {
         this.relocations = relocations;
         this.artifactName = artifactName;
         this.artifactUrl = artifactUrl;
         this.artifact = artifact;
         this.checksum = HexFormat.of().parseHex(checksum);
         this.version = version;
-
-        this.remappedPath = remappedPath;
-        this.path = path;
     }
 
     public List<Relocation> getRelocations() {
@@ -68,13 +62,5 @@ public final class DefaultArtifact {
 
     public String getVersion() {
         return this.version;
-    }
-
-    public Path getRemappedPath() {
-        return this.remappedPath;
-    }
-
-    public Path getPath() {
-        return this.path;
     }
 }

@@ -1,6 +1,8 @@
 package com.ryderbelserion.fusion.paper.loader.interfaces;
 
 import com.ryderbelserion.fusion.paper.loader.enums.PlatformType;
+import com.ryderbelserion.fusion.paper.loader.objects.reflection.types.ClassPathAppender;
+
 import java.nio.file.Path;
 
 public interface AbstractFusionLoader {
@@ -12,6 +14,8 @@ public interface AbstractFusionLoader {
     default void addClassPath(final Path path) {
         addClassPath(this, path);
     }
+
+    ClassPathAppender getAppender();
 
     Path getParent();
 

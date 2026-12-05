@@ -4,18 +4,20 @@ import com.ryderbelserion.fusion.paper.loader.FusionLoader;
 import com.ryderbelserion.fusion.paper.loader.enums.PlatformType;
 import com.ryderbelserion.fusion.paper.loader.interfaces.AbstractFusionLoader;
 import com.ryderbelserion.fusion.paper.loader.objects.RemoteRepository;
+import com.ryderbelserion.fusion.paper.loader.objects.reflection.CustomPathAppender;
+import com.ryderbelserion.fusion.paper.loader.objects.reflection.types.ClassPathAppender;
 import com.ryderbelserion.fusion.velocity.enums.LibraryEnum;
 import com.velocitypowered.api.plugin.PluginManager;
-
 import java.nio.file.Path;
 
 public class LibraryManager implements AbstractFusionLoader {
 
     private final PluginManager pluginManager;
-    private FusionLoader loader;
+    private final Object plugin;
     private final Path cache;
     private final Path path;
-    private final Object plugin;
+
+    private FusionLoader loader;
 
     public LibraryManager(final PluginManager pluginManager, final Path path, final Object plugin) {
         this.path = path;
@@ -28,7 +30,6 @@ public class LibraryManager implements AbstractFusionLoader {
 
     public void init() {
         this.loader = new FusionLoader(this, this.plugin);
-
         this.loader.init();
 
         this.loader.addRepository(RemoteRepository.builder("default", "https://repo.crazycrew.us/releases/", "crazycrew-releases").build());
@@ -44,6 +45,11 @@ public class LibraryManager implements AbstractFusionLoader {
     @Override
     public void addClassPath(final Object plugin, final Path path) {
         this.pluginManager.addToClasspath(plugin, path);
+    }
+
+    @Override
+    public ClassPathAppender getAppender() {
+        return new CustomPathAppender(getClass().getClassLoader());
     }
 
     @Override

@@ -7,7 +7,7 @@ import com.ryderbelserion.fusion.paper.loader.objects.RemoteDependency;
 import com.ryderbelserion.fusion.paper.loader.objects.RemoteRelocator;
 import com.ryderbelserion.fusion.paper.loader.objects.RemoteRepository;
 import com.ryderbelserion.fusion.paper.loader.objects.artifact.DefaultArtifact;
-import com.ryderbelserion.fusion.paper.loader.objects.reflection.PathAppender;
+import com.ryderbelserion.fusion.paper.loader.objects.reflection.types.ClassPathAppender;
 import me.lucko.jarrelocator.Relocation;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -27,16 +27,17 @@ public final class FusionLoader {
     private final List<RemoteRepository> repositories = new ArrayList<>();
     private final List<RemoteDependency> dependencies = new ArrayList<>();
 
+    private final ClassPathAppender pathAppender;
     private final AbstractFusionLoader loader;
     private final PlatformType platformType;
     private final RemoteRelocator relocator;
-    private final PathAppender appender;
+    private @Nullable final Object plugin;
     private final String userAgent;
     private final Logger logger;
-    private @Nullable final Object plugin;
     private final Path path;
 
     public FusionLoader(final AbstractFusionLoader loader, @Nullable final Object plugin) {
+        this.pathAppender = loader.getAppender();
         this.loader = loader;
         this.logger = Logger.getLogger(this.userAgent = this.loader.getUserAgent());
         this.plugin = plugin;
@@ -45,7 +46,6 @@ public final class FusionLoader {
         this.platformType = this.loader.getType();
 
         this.relocator = new RemoteRelocator();
-        this.appender = new PathAppender();
     }
 
     public void init() {
@@ -63,32 +63,30 @@ public final class FusionLoader {
             for (final RemoteDependency dependency : dependencies) {
                 final DefaultArtifact artifact = dependency.getArtifact();
 
-                final Path path = artifact.getPath();
+                final Path path = this.path.resolve(artifact.getArtifactName());
 
-                if (!Files.exists(path)) {
-                    if (!index.download(dependency, this.userAgent)) {
-                        this.logger.warning("Path %s has failed to download!".formatted(path));
-                    } else {
-                        this.logger.info("Path %s has successfully been downloaded!".formatted(path));
-                    }
+                if (!Files.exists(path) && index.download(dependency, path, this.userAgent)) {
+                    this.logger.info("Path %s has successfully been downloaded!".formatted(path));
+
+                    remapDependency(dependency, path);
                 } else {
                     this.logger.info("Path %s already has been downloaded!".formatted(path));
                 }
-
-                remapDependency(dependency, path);
 
                 switch (this.platformType) {
                     case velocity -> {
                         if (this.plugin == null) {
                             this.loader.addClassPath(path);
-                        } else {
-                            this.loader.addClassPath(this.plugin, path);
+
+                            return;
                         }
+
+                        this.loader.addClassPath(this.plugin, path);
                     }
 
                     case generic, paper -> {
                         try {
-                            this.appender.append(path.toUri().toURL());
+                            this.pathAppender.insert(path);
                         } catch (final Throwable exception) {
                             this.logger.severe("Failed to append %s to the class path with reason %s.".formatted(path, exception.getMessage()));
                         }
@@ -116,17 +114,18 @@ public final class FusionLoader {
 
     private Path remapDependency(final RemoteDependency dependency, final Path path) {
         final DefaultArtifact artifact = dependency.getArtifact();
+        final String artifactName = artifact.getArtifactName();
+
+        final Path remappedPath = this.path.resolve(artifactName.replaceFirst(".jar", "-remapped.jar"));
+
+        if (Files.exists(remappedPath)) {
+            return remappedPath;
+        }
 
         final List<Relocation> rules = new ArrayList<>(artifact.getRelocations());
 
         if (rules.isEmpty()) {
             return path;
-        }
-
-        final Path remappedPath = artifact.getRemappedPath();
-
-        if (Files.exists(remappedPath)) {
-            return remappedPath;
         }
 
         final Map<String, String> mappings = new HashMap<>();
@@ -142,6 +141,8 @@ public final class FusionLoader {
 
             return remappedPath;
         } catch (final IOException exception) {
+            exception.printStackTrace();
+
             return path;
         }
     }

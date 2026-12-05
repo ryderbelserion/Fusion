@@ -29,10 +29,9 @@ public class RemoteRepository {
         this.id = id;
     }
 
-    public boolean download(final RemoteDependency dependency, final String userAgent) {
+    public boolean download(final RemoteDependency dependency, final Path path, final String userAgent) {
         final DefaultArtifact artifact = dependency.getArtifact();
         final Logger logger = Logger.getLogger(userAgent);
-        final Path path = artifact.getPath();
 
         final HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(this.url + artifact.getArtifactUrl()))
