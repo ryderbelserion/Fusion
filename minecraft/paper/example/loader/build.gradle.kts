@@ -21,7 +21,7 @@ tasks {
     }
 
     shadowJar {
-        from(project(":fusion-paper-example-template").tasks.shadowJar.get())
+        from(project(":fusion-paper-example").tasks.shadowJar.get())
 
         manifest {
             attributes(mapOf("paperweight-mappings-namespace" to "mojang"))

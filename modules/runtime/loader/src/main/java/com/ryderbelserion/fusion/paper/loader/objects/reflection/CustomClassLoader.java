@@ -12,12 +12,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 public class CustomClassLoader extends URLClassLoader {
 
     static {
         ClassLoader.registerAsParallelCapable();
     }
+
+    private List<String> prefixes = null;
 
     /**
      * Creates a new jar-in-jar class loader.
@@ -32,6 +35,10 @@ public class CustomClassLoader extends URLClassLoader {
 
     public void insert(final URL url) {
         addURL(url);
+    }
+
+    public void setPrefixes(final List<String> prefixes) {
+        this.prefixes = prefixes;
     }
 
     public void delete() {
@@ -104,6 +111,44 @@ public class CustomClassLoader extends URLClassLoader {
             return temporary.toUri().toURL();
         } catch (final MalformedURLException exception) {
             throw new DependencyException("Unable to get URL from path", exception);
+        }
+    }
+
+    private boolean shouldLoadFromUrlsFirst(final String name) {
+        if (this.prefixes == null) {
+            return false;
+        }
+
+        for (final String prefix : this.prefixes) {
+            if (name.startsWith(prefix)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
+    protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
+        if (!shouldLoadFromUrlsFirst(name)) {
+            return super.loadClass(name, resolve);
+        }
+
+        synchronized (getClassLoadingLock(name)) {
+            Class<?> clazz = findLoadedClass(name);
+            if (clazz != null) {
+                return clazz;
+            }
+
+            try {
+                clazz = findClass(name);
+            } catch (ClassNotFoundException e) {
+                clazz = super.loadClass(name, false);
+            }
+            if (resolve) {
+                resolveClass(clazz);
+            }
+            return clazz;
         }
     }
 }
