@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `shadow-plugin`
 }
 
 project.group = "${rootProject.group}.files"
@@ -8,4 +7,10 @@ project.group = "${rootProject.group}.files"
 dependencies {
     api(libs.configurate.yaml)
     api(libs.jspecify)
+}
+
+tasks {
+    shadowJar {
+        relocate("org.spongepowered", "${project.group}.internal.configurate")
+    }
 }

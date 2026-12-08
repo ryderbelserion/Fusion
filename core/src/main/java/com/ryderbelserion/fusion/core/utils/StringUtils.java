@@ -2,10 +2,10 @@ package com.ryderbelserion.fusion.core.utils;
 
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.core.FusionCore;
+import com.ryderbelserion.fusion.files.internal.configurate.BasicConfigurationNode;
+import com.ryderbelserion.fusion.files.internal.configurate.CommentedConfigurationNode;
 import com.ryderbelserion.fusion.files.utils.FileUtils;
 import org.jspecify.annotations.NullMarked;
-import org.spongepowered.configurate.BasicConfigurationNode;
-import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;

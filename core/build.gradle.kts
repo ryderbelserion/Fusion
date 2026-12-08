@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `shadow-plugin`
 }
 
 project.group = "${rootProject.group}.core"

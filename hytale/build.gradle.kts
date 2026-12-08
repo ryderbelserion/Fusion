@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `java-plugin`
 }
 
 project.group = "${rootProject.group}.hytale"
@@ -10,7 +9,7 @@ repositories {
 }
 
 dependencies {
-    api(project(":fusion-kyori"))
+    api(project(":fusion-kyori", configuration = "shadow"))
 
     api(libs.bundles.adventure) {
         exclude(group = "net.kyori", module = "adventure-text-serializer-legacy")

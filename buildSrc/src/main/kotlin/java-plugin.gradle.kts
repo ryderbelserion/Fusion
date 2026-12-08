@@ -36,4 +36,8 @@ tasks {
     processResources {
         filteringCharset = Charsets.UTF_8.name()
     }
+
+    jar {
+        enabled = false
+    }
 }

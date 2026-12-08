@@ -6,5 +6,5 @@ plugins {
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    api(project(":fusion-kyori"))
+    api(project(":fusion-kyori", configuration = "shadow"))
 }

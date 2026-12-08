@@ -5,7 +5,7 @@ plugins {
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    api(project(":fusion-velocity"))
+    api(project(":fusion-velocity", configuration = "shadow"))
 
     compileOnly(libs.laser.velocity)
 }

@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `shadow-plugin`
 }
 
 project.group = "${rootProject.group}.kyori"
@@ -10,7 +9,7 @@ repositories {
 }
 
 dependencies {
-    api(project(":fusion-core"))
+    api(project(":fusion-core", configuration = "shadow"))
 
     compileOnly(libs.bundles.adventure)
     compileOnly(libs.brigadier)

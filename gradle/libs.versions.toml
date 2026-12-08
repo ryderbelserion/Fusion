@@ -4,7 +4,7 @@ hytale-adventure = "2.0.1" # https://github.com/Zoltus/TinyMessage/
 hytale = "+" # https://hytale.com
 
 ## Configurate API
-configurate = "4.5.0" # https://github.com/ryderbelserion/Configurate
+configurate = "4.6.0" # https://github.com/ryderbelserion/Configurate
 
 ## Paper API
 paperweight = "2.0.0-beta.24" # https://github.com/PaperMC/paperweight

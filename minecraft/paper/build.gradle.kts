@@ -6,14 +6,7 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    api(project(":fusion-kyori"))
+    api(project(":fusion-kyori", configuration = "shadow"))
 
     compileOnly(libs.bundles.shared)
-}
-
-tasks {
-    shadowJar {
-        relocate("org.spongepowered.configurate", "${project.group}.internal.configurate")
-        relocate("org.yaml.snakeyaml", "${project.group}.internal.snakeyaml")
-    }
 }
