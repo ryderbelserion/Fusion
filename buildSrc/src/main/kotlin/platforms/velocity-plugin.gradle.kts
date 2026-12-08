@@ -1,6 +1,4 @@
 plugins {
-    id("xyz.jpenilla.run-velocity")
-
     id("shadow-plugin")
 }
 

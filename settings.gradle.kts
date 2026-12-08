@@ -1,7 +1,8 @@
 pluginManagement {
     repositories {
+        maven("https://maven.fabricmc.net/")
+
         gradlePluginPortal()
-        mavenCentral()
     }
 }
 
@@ -13,11 +14,13 @@ rootProject.name = "Fusion"
 
 listOf(
     // example plugins
-    "minecraft/velocity/example" to "velocity-example",
-    "minecraft/paper/example" to "paper-example",
+    "examples/velocity" to "velocity-example",
+    "examples/paper" to "paper-example",
+    "examples/fabric" to "fabric-example",
 
     // platform modules
     "minecraft/velocity" to "velocity",
+    "minecraft/fabric" to "fabric",
     "minecraft/paper" to "paper",
 
     // kyori module
