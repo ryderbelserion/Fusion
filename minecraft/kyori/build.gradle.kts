@@ -9,8 +9,14 @@ repositories {
 }
 
 dependencies {
-    api(project(":fusion-core", configuration = "shadow"))
+    api(project(":fusion-core"))
 
     compileOnly(libs.bundles.adventure)
     compileOnly(libs.brigadier)
+}
+
+tasks {
+    shadowJar {
+        dependsOn(project(":fusion-core").tasks.shadowJar)
+    }
 }

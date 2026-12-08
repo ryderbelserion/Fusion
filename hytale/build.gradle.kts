@@ -9,7 +9,7 @@ repositories {
 }
 
 dependencies {
-    api(project(":fusion-kyori", configuration = "shadow"))
+    api(project(":fusion-kyori"))
 
     api(libs.bundles.adventure) {
         exclude(group = "net.kyori", module = "adventure-text-serializer-legacy")
@@ -17,4 +17,10 @@ dependencies {
     }
 
     compileOnly(libs.hytale)
+}
+
+tasks {
+    shadowJar {
+        dependsOn(project(":fusion-kyori").tasks.shadowJar)
+    }
 }

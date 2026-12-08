@@ -32,7 +32,6 @@ listOf(
     "hytale" to "hytale",
 
     // root modules
-    "watcher" to "watcher",
     "core" to "core",
     "api" to "api"
 ).forEach {

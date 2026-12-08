@@ -2,8 +2,8 @@ package com.ryderbelserion.fusion.core.api.registry.message.adapter;
 
 import com.ryderbelserion.fusion.core.api.registry.message.adapter.interfaces.AbstractMessageAdapter;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
-import com.ryderbelserion.fusion.files.internal.configurate.CommentedConfigurationNode;
 import org.jspecify.annotations.NullMarked;
+import org.spongepowered.configurate.CommentedConfigurationNode;
 import java.util.HashMap;
 import java.util.Map;
 

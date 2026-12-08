@@ -5,7 +5,7 @@ plugins {
 project.group = "${rootProject.group}.paper"
 
 dependencies {
-    api(project(":fusion-paper", configuration = "shadow"))
+    api(project(":fusion-paper"))
 
     compileOnly(libs.bundles.shared)
     compileOnly(libs.laser.paper)
@@ -24,14 +24,10 @@ tasks {
     }
 
     shadowJar {
-        archiveFileName.set("fusion-bukkit.jarinjar")
-
         listOf(
             "org.spongepowered",
-            "org.objectweb",
             "org.jspecify",
-            "io.leangen",
-            "org.yaml"
+            "io.leangen"
         ).forEach {
             relocate(it, "libs.$it")
         }

@@ -5,7 +5,7 @@ plugins {
 project.group = "${rootProject.group}.api"
 
 dependencies {
-    compileOnly(project(":fusion-files", configuration = "shadow"))
+    compileOnly(project(":fusion-files"))
 
     compileOnly(libs.kyori.api)
     compileOnly(libs.kyori.text)
