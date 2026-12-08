@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `shadow-plugin`
 }
 
 project.group = "${rootProject.group}.kyori"
@@ -14,4 +13,10 @@ dependencies {
 
     compileOnly(libs.bundles.adventure)
     compileOnly(libs.brigadier)
+}
+
+tasks {
+    shadowJar {
+        dependsOn(project(":fusion-core").tasks.shadowJar)
+    }
 }

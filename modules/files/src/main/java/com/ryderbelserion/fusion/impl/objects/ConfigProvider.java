@@ -26,5 +26,4 @@ public class ConfigProvider {
     public static boolean isReady() {
         return ConfigProvider.fusion != null;
     }
-    
 }

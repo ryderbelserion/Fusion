@@ -13,7 +13,6 @@ dependencies {
 
 tasks {
     shadowJar {
-        relocate("org.spongepowered.configurate", "${project.group}.internal.configurate")
-        relocate("org.yaml.snakeyaml", "${project.group}.internal.snakeyaml")
+        dependsOn(project(":fusion-kyori").tasks.shadowJar)
     }
 }

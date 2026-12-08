@@ -24,14 +24,10 @@ tasks {
     }
 
     shadowJar {
-        archiveFileName.set("fusion-bukkit.jarinjar")
-
         listOf(
             "org.spongepowered",
-            "org.objectweb",
             "org.jspecify",
-            "io.leangen",
-            "org.yaml"
+            "io.leangen"
         ).forEach {
             relocate(it, "libs.$it")
         }

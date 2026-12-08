@@ -1,6 +1,5 @@
 plugins {
     `config-publish`
-    `java-plugin`
 }
 
 project.group = "${rootProject.group}.hytale"
@@ -18,4 +17,10 @@ dependencies {
     }
 
     compileOnly(libs.hytale)
+}
+
+tasks {
+    shadowJar {
+        dependsOn(project(":fusion-kyori").tasks.shadowJar)
+    }
 }
