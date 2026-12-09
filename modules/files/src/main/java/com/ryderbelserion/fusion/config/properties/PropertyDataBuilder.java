@@ -1,10 +1,10 @@
 package com.ryderbelserion.fusion.config.properties;
 
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyData;
 import org.jspecify.annotations.NullMarked;
 import com.ryderbelserion.fusion.config.properties.builders.AliasBuilder;
 import com.ryderbelserion.fusion.config.properties.builders.CommentsBuilder;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyData;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyHolder;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyHolder;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -32,15 +32,15 @@ public final class PropertyDataBuilder {
         this.path = path;
     }
 
-    public static IPropertyData createConfiguration(final Path path, final List<Class<? extends IPropertyHolder>> classes) {
+    public static AbstractPropertyData createConfiguration(final Path path, final List<Class<? extends AbstractPropertyHolder>> classes) {
         final PropertyDataBuilder builder = new PropertyDataBuilder(path);
 
         return builder.collect(classes);
     }
 
-    public IPropertyHolder getInstance(final Class<? extends IPropertyHolder> declaringClass) {
+    public AbstractPropertyHolder getInstance(final Class<? extends AbstractPropertyHolder> declaringClass) {
         try {
-            final Constructor<? extends IPropertyHolder> constructor = declaringClass.getDeclaredConstructor();
+            final Constructor<? extends AbstractPropertyHolder> constructor = declaringClass.getDeclaredConstructor();
 
             constructor.trySetAccessible();
 
@@ -50,11 +50,11 @@ public final class PropertyDataBuilder {
         }
     }
 
-    public PropertyDataImpl collect(final List<Class<? extends IPropertyHolder>> classes) {
-        for (final Class<? extends IPropertyHolder> parent : classes) {
+    public PropertyDataImpl collect(final List<Class<? extends AbstractPropertyHolder>> classes) {
+        for (final Class<? extends AbstractPropertyHolder> parent : classes) {
             final List<Field> fields = List.of(parent.getDeclaredFields());
 
-            final IPropertyHolder holder = getInstance(parent);
+            final AbstractPropertyHolder holder = getInstance(parent);
 
             holder.registerComments(this.commentsBuilder); // register section level comments, although we could move this to field based annotations...
             holder.registerAliases(this.aliasBuilder); // register node aliases

@@ -1,20 +1,19 @@
 package com.ryderbelserion.fusion.paper.example.config.keys;
 
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyHolder;
 import com.ryderbelserion.fusion.paper.example.config.enums.TestEnum;
 import com.ryderbelserion.fusion.config.annotations.Alias;
 import com.ryderbelserion.fusion.config.annotations.Comment;
 import com.ryderbelserion.fusion.config.properties.builders.AliasBuilder;
 import com.ryderbelserion.fusion.config.properties.builders.CommentsBuilder;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyHolder;
 import com.ryderbelserion.fusion.config.properties.objects.EnumProperty;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import org.jspecify.annotations.NullMarked;
-
 import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newEnumProperty;
 import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newProperty;
 
 @NullMarked
-public final class ConfigKeys implements IPropertyHolder {
+public final class ConfigKeys implements AbstractPropertyHolder {
 
     @Override
     public void registerComments(final CommentsBuilder builder) {

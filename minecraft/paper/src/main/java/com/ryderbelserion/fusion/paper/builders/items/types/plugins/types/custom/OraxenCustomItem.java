@@ -3,7 +3,7 @@ package com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.custo
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.exceptions.FusionException;
 import com.ryderbelserion.fusion.paper.builders.items.BaseItemBuilder;
-import com.ryderbelserion.fusion.paper.builders.items.types.plugins.ICustomItem;
+import com.ryderbelserion.fusion.paper.builders.items.types.plugins.AbstractCustomItem;
 import com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.VanillaItemStack;
 import io.th0rgal.oraxen.api.OraxenItems;
 import io.th0rgal.oraxen.items.ItemBuilder;
@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NonNull;
 import java.util.Optional;
 
-public final class OraxenCustomItem extends ICustomItem {
+public final class OraxenCustomItem extends AbstractCustomItem {
 
     public OraxenCustomItem(@NonNull final BaseItemBuilder builder, @NonNull final String item, final boolean isEnabled) {
         super(builder, item, isEnabled);

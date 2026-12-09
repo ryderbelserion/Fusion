@@ -9,25 +9,30 @@ import com.hypixel.hytale.server.core.plugin.PluginManager;
 import com.hypixel.hytale.server.core.receiver.IMessageReceiver;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
+import com.ryderbelserion.fusion.core.FusionCore;
 import com.ryderbelserion.fusion.hytale.interfaces.AbstractFusionHytale;
 import com.ryderbelserion.fusion.hytale.utils.ColorUtils;
-import com.ryderbelserion.fusion.kyori.FusionKyori;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
 @NullMarked
-public class FusionHytale extends FusionKyori<IMessageReceiver> implements AbstractFusionHytale {
+public class FusionHytale extends FusionCore<IMessageReceiver> implements AbstractFusionHytale {
 
     private final HytaleLogger logger;
     private final JavaPlugin plugin;
 
     public FusionHytale(final JavaPlugin plugin, final Path path) {
-        super(path);
+        super(path, plugin.getName());
 
         this.logger = plugin.getLogger();
         this.plugin = plugin;
+    }
+
+    @Override
+    public String getNamespace() {
+        return this.plugin.getName();
     }
 
     @Override
@@ -35,11 +40,6 @@ public class FusionHytale extends FusionKyori<IMessageReceiver> implements Abstr
         final PluginBase plugin = PluginManager.get().getPlugin(PluginIdentifier.fromString(key));
 
         return plugin != null && plugin.isEnabled();
-    }
-
-    @Override
-    public String getNamespace() {
-        return this.plugin.getName();
     }
 
     @Override
@@ -55,11 +55,6 @@ public class FusionHytale extends FusionKyori<IMessageReceiver> implements Abstr
     @Override
     public Message asMessage(final IMessageReceiver receiver, final String message) {
         return asMessage(receiver, message, new HashMap<>());
-    }
-
-    @Override
-    public String papi(final IMessageReceiver sender, final String message) {
-        return message;
     }
 
     @Override

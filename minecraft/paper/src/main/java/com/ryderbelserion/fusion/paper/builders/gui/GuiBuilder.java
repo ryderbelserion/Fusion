@@ -26,7 +26,7 @@ import java.util.*;
 
 public abstract class GuiBuilder<B> implements InventoryHolder, Listener {
 
-    protected final FusionPaper fusion = (FusionPaper) FusionProvider.api();
+    protected final FusionPaper fusion = FusionProvider.api();
 
     protected static final Set<InventoryAction> item_take_actions =
             Collections.unmodifiableSet(EnumSet.of(

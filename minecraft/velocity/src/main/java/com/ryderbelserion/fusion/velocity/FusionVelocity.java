@@ -2,7 +2,10 @@ package com.ryderbelserion.fusion.velocity;
 
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.kyori.FusionKyori;
+import com.ryderbelserion.fusion.core.FusionCore;
+import com.ryderbelserion.fusion.core.permissions.PermissionContext;
+import com.velocitypowered.api.plugin.PluginManager;
+import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
@@ -10,16 +13,34 @@ import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 
 @NullMarked
-public final class FusionVelocity extends FusionKyori<Audience> {
+public final class FusionVelocity extends FusionCore<Audience> {
 
+    private final PluginManager pluginManager;
     private final ComponentLogger logger;
-    private final String namespace;
+    private final ProxyServer server;
 
-    public FusionVelocity(final ComponentLogger logger, final String namespace, final Path path) {
-        super(path);
+    public FusionVelocity(final ComponentLogger logger, final String namespace, final ProxyServer server, final Path path) {
+        super(path, namespace);
 
-        this.namespace = namespace;
         this.logger = logger;
+        this.server = server;
+
+        this.pluginManager = this.server.getPluginManager();
+    }
+
+    @Override
+    public void registerPermission(final PermissionContext context) {
+        // doesn't do anything on velocity.
+    }
+
+    @Override
+    public boolean isModReady(final FusionKey key) {
+        return isModReady(key.getValue());
+    }
+
+    @Override
+    public boolean isModReady(final String key) { // lowercase because velocity id's don't accept capitalization.
+        return this.pluginManager.isLoaded(key.toLowerCase());
     }
 
     @Override
@@ -46,25 +67,5 @@ public final class FusionVelocity extends FusionKyori<Audience> {
             case error -> this.logger.error(component);
             case info -> this.logger.info(component);
         }
-    }
-
-    @Override
-    public boolean isModReady(final FusionKey key) {
-        return false;
-    }
-
-    @Override
-    public boolean isModReady(final String key) {
-        return false;
-    }
-
-    @Override
-    public String getNamespace() {
-        return this.namespace.toLowerCase();
-    }
-
-    @Override
-    public String papi(final Audience sender, final String message) {
-        return message;
     }
 }

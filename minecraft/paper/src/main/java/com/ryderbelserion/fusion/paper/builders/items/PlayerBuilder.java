@@ -12,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 @NullMarked
 public final class PlayerBuilder {
 
-    private final FusionPaper fusion = (FusionPaper) FusionProvider.api();
+    private final FusionPaper fusion = FusionProvider.api();
     private final Server server = this.fusion.getServer();
 
     private final String name;

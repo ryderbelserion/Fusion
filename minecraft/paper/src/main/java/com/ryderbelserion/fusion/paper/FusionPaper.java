@@ -3,8 +3,8 @@ package com.ryderbelserion.fusion.paper;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.kyori.FusionKyori;
-import com.ryderbelserion.fusion.kyori.permissions.PermissionContext;
+import com.ryderbelserion.fusion.core.FusionCore;
+import com.ryderbelserion.fusion.core.permissions.PermissionContext;
 import com.ryderbelserion.fusion.paper.builders.gui.GuiManager;
 import com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
@@ -24,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 import java.util.UUID;
 
-public class FusionPaper extends FusionKyori<Audience> {
+public final class FusionPaper extends FusionCore<Audience> {
 
     private PluginManager pluginManager;
     private ComponentLogger logger;
@@ -33,7 +33,7 @@ public class FusionPaper extends FusionKyori<Audience> {
     private Server server;
 
     public FusionPaper(@NonNull final JavaPlugin plugin) {
-        super(plugin.getDataPath());
+        super(plugin.getDataPath(), plugin.getName());
 
         this.logger = plugin.getComponentLogger();
         this.server = plugin.getServer();
@@ -43,13 +43,13 @@ public class FusionPaper extends FusionKyori<Audience> {
     }
 
     public FusionPaper(@NonNull final BootstrapContext context) {
-        super(context.getDataDirectory());
+        super(context.getDataDirectory(), context.getConfiguration().getName());
     }
 
     private HeadDatabaseAPI api;
 
     @Override
-    public @NonNull final FusionPaper post() {
+    public @NonNull FusionPaper post() {
         this.guiManager = new GuiManager();
 
         if (isModReady("HeadDatabase") && this.api == null) {
@@ -62,23 +62,10 @@ public class FusionPaper extends FusionKyori<Audience> {
     }
 
     @Override
-    public @NonNull final FusionPaper reload() {
+    public @NonNull FusionPaper reload() {
         super.reload();
 
         return this;
-    }
-
-    public FusionPaper setPlugin(@NonNull final JavaPlugin plugin) {
-        this.server = plugin.getServer();
-        this.pluginManager = this.server.getPluginManager();
-
-        this.plugin = plugin;
-
-        return this;
-    }
-
-    public JavaPlugin getPlugin() {
-        return this.plugin;
     }
 
     @Override
@@ -131,33 +118,46 @@ public class FusionPaper extends FusionKyori<Audience> {
     }
 
     @Override
-    public final boolean isModReady(@NonNull final FusionKey key) {
+    public boolean isModReady(@NonNull final FusionKey key) {
         return isModReady(key.getValue());
     }
 
     @Override
-    public final boolean isModReady(@NonNull final String key) {
+    public boolean isModReady(@NonNull final String key) {
         return this.pluginManager.isPluginEnabled(key);
     }
 
     @Override
-    public @NonNull final String getNamespace() {
+    public @NonNull String getNamespace() {
         return this.plugin.namespace();
     }
 
-    public @NonNull final Optional<HeadDatabaseAPI> getHeadApi() {
+    public @NonNull PlayerProfile createProfile(@NonNull final UUID uuid, @Nullable final String name) {
+        return this.server.createProfile(uuid, name);
+    }
+
+    public @NonNull FusionPaper setPlugin(@NonNull final JavaPlugin plugin) {
+        this.plugin = plugin;
+
+        this.server = this.plugin.getServer();
+        this.pluginManager = this.server.getPluginManager();
+
+        return this;
+    }
+
+    public @NonNull Optional<HeadDatabaseAPI> getHeadApi() {
         return Optional.ofNullable(this.api);
     }
 
-    public @NonNull final GuiManager getGuiManager() {
+    public @NonNull GuiManager getGuiManager() {
         return this.guiManager;
     }
 
-    public @NonNull final Server getServer() {
-        return this.server;
+    public @NonNull JavaPlugin getPlugin() {
+        return this.plugin;
     }
 
-    public @NonNull final PlayerProfile createProfile(@NonNull final UUID uuid, @Nullable final String name) {
-        return this.server.createProfile(uuid, name);
+    public @NonNull Server getServer() {
+        return this.server;
     }
 }

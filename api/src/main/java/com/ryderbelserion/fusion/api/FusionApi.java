@@ -1,6 +1,7 @@
 package com.ryderbelserion.fusion.api;
 
 import com.ryderbelserion.fusion.api.enums.Level;
+import com.ryderbelserion.fusion.api.interfaces.locale.AbstractMessageRegistry;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.files.interfaces.AbstractFileManager;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -11,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 @NullMarked
-public abstract class FusionApi<S, C, I> {
+public abstract class FusionApi<S, C, I extends AbstractFileManager> {
 
     public abstract void extractFolder(final String input, final String jarFolder, final FileType fileType, final Path path);
 
@@ -50,7 +51,9 @@ public abstract class FusionApi<S, C, I> {
 
     public abstract String replacePlaceholders(final String message, final Map<String, String> placeholders);
 
-    public abstract String papi(final S sender, final String message);
+    public String papi(final S sender, final String message) {
+        return message;
+    }
 
     public abstract void deleteDirectory(final Path path) throws IOException;
 
@@ -64,8 +67,6 @@ public abstract class FusionApi<S, C, I> {
 
     public abstract FusionApi reload();
 
-    public abstract AbstractFileManager<I> getFileManager();
-
     public abstract String getItemsPlugin();
 
     public abstract String getNumberFormat();
@@ -73,6 +74,10 @@ public abstract class FusionApi<S, C, I> {
     public abstract String getRounding();
 
     public abstract int getDepth();
+
+    public abstract AbstractMessageRegistry getMessageRegistry();
+
+    public abstract I getFileRegistry();
 
     public abstract void log(
             final boolean isVerbose,

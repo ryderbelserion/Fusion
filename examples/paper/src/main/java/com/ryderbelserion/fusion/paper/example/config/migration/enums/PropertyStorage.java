@@ -1,7 +1,7 @@
 package com.ryderbelserion.fusion.paper.example.config.migration.enums;
 
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyData;
 import com.ryderbelserion.fusion.paper.example.config.keys.ConfigKeys;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyData;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.serialize.SerializationException;
@@ -21,7 +21,7 @@ public enum PropertyStorage {
         this.oldProperty = oldProperty;
     }
 
-    public boolean copy(final CommentedConfigurationNode configuration, final IPropertyData propertyData) {
+    public boolean copy(final CommentedConfigurationNode configuration, final AbstractPropertyData propertyData) {
         final Object[] path = this.oldProperty.getPath();
 
         if (!configuration.hasChild(path)) {

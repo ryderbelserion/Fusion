@@ -11,7 +11,7 @@ import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.ConfigurateException;
 import org.spongepowered.configurate.ConfigurationOptions;
 import com.ryderbelserion.fusion.config.ConfigBuilder;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyData;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyData;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 import java.io.IOException;
@@ -26,13 +26,13 @@ public final class PropertyManager {
     private @Nullable final UnaryOperator<ConfigurationOptions> options;
     private @Nullable final MigrationService migrationService;
     private final YamlConfigurationLoader loader;
-    private final IPropertyData propertyData;
+    private final AbstractPropertyData propertyData;
     private final ConfigBuilder builder;
     private final FileType fileType;
     private final Path path;
 
     @NullUnmarked
-    public PropertyManager(@NonNull final IPropertyData propertyData,
+    public PropertyManager(@NonNull final AbstractPropertyData propertyData,
                            @Nullable final UnaryOperator<ConfigurationOptions> options,
                            @Nullable final MigrationService migrationService,
                            @NonNull final ConfigBuilder builder,

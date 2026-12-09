@@ -1,10 +1,10 @@
 package com.ryderbelserion.fusion.paper.example.commands.types.subs;
 
+import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
+import com.ryderbelserion.fusion.core.registry.locale.adapter.interfaces.AbstractMessageAdapter;
 import com.ryderbelserion.fusion.paper.example.Fusion;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
-import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
-import com.ryderbelserion.fusion.core.api.registry.message.adapter.interfaces.AbstractMessageAdapter;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.paper.FusionPaper;
@@ -57,7 +57,7 @@ public class ReloadCommand {
 
         sender.sendRichMessage(msg.get().getValue(sender));
 
-        final FileManager fileManager = this.paper.getFileManager();
+        final FileManager fileManager = this.paper.getFileRegistry();
 
         fileManager.refresh(false).addFile(this.fusion.getDataPath().resolve("guis").resolve("test.yml"), FileType.YAML);
     }

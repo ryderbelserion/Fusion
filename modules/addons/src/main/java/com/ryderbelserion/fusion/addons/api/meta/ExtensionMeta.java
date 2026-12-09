@@ -1,6 +1,6 @@
 package com.ryderbelserion.fusion.addons.api.meta;
 
-import com.ryderbelserion.fusion.addons.api.interfaces.IExtensionMeta;
+import com.ryderbelserion.fusion.addons.api.interfaces.AbstractExtensionMeta;
 import org.jspecify.annotations.NonNull;
 import org.tinylog.Logger;
 import org.tinylog.TaggedLogger;
@@ -12,7 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-public class ExtensionMeta implements IExtensionMeta {
+public class ExtensionMeta implements AbstractExtensionMeta {
 
     protected TaggedLogger logger;
     protected String version;

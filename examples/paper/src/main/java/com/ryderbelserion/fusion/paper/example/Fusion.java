@@ -1,13 +1,13 @@
 package com.ryderbelserion.fusion.paper.example;
 
+import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
+import com.ryderbelserion.fusion.core.registry.locale.adapter.YamlMessageAdapter;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.fusion.paper.example.commands.CommandManager;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.paper.example.config.ConfigManager;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.api.enums.Level;
-import com.ryderbelserion.fusion.core.api.registry.message.MessageRegistry;
-import com.ryderbelserion.fusion.core.api.registry.message.adapter.YamlMessageAdapter;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -28,7 +28,7 @@ public class Fusion extends JavaPlugin {
         this.fusion = new FusionPaper(this);
         this.fusion.init();
 
-        final FileManager fileManager = this.fusion.getFileManager();
+        final FileManager fileManager = this.fusion.getFileRegistry();
 
         new ConfigManager(this.fusion, path).init();
 

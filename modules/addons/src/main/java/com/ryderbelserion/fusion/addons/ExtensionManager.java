@@ -5,7 +5,7 @@ import com.ryderbelserion.fusion.addons.entrypoint.classloaders.SimpleExtensionC
 import com.ryderbelserion.fusion.addons.exceptions.InvalidExtensionException;
 import com.ryderbelserion.fusion.addons.utils.FileUtils;
 import com.ryderbelserion.fusion.addons.api.Extension;
-import com.ryderbelserion.fusion.addons.api.interfaces.IExtensionManager;
+import com.ryderbelserion.fusion.addons.api.interfaces.AbstractExtensionManager;
 import org.jspecify.annotations.NonNull;
 import org.tinylog.Logger;
 import java.io.IOException;
@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class ExtensionManager implements IExtensionManager {
+public class ExtensionManager implements AbstractExtensionManager {
 
     private final Map<String, Extension> extensions = new ConcurrentHashMap<>();
 

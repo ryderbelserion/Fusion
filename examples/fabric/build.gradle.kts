@@ -4,20 +4,14 @@ plugins {
     `shadow-plugin`
 }
 
-project.group = "${rootProject.group}.fabric"
-
-configurations {
-    resolvable("shade") {
-        extendsFrom(shadow)
-    }
-}
+project.group = "${rootProject.group}.fabric.example"
 
 repositories {
     maven("https://maven.fabricmc.net/")
 }
 
 dependencies {
-    api(project(":fusion-fabric"))
+    //api(project(":fusion-fabric"))
 
     compileOnly(libs.fabric.loader)
     compileOnly(libs.fabric.api)
@@ -56,7 +50,7 @@ tasks {
         )
 
         with(copySpec {
-            include("*paper-plugin.yml", "*fabric.mod.json", "*version.json")
+            include("*fabric.mod.json")
 
             from("src/main/resources") {
                 expand(inputs.properties)

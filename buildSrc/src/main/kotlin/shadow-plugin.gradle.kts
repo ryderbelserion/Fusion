@@ -5,8 +5,6 @@ plugins {
 
 tasks {
     shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-
         archiveClassifier.set("")
 
         exclude("META-INF/**")

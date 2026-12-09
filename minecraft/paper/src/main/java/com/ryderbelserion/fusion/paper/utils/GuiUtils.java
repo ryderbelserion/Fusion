@@ -18,7 +18,7 @@ import java.util.Map;
 @NullMarked
 public class GuiUtils {
 
-    private static final FusionPaper fusion = (FusionPaper) FusionProvider.api();
+    private static final FusionPaper fusion = FusionProvider.api();
 
     public static String updateTitle(final Player player, final InventoryView inventory, final String origin, final Map<String, String> placeholders) {
         final ServerPlayer entityPlayer = (ServerPlayer) ((CraftHumanEntity) player).getHandle();

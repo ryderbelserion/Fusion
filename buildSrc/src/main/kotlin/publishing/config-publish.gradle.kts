@@ -1,8 +1,7 @@
 import java.time.LocalDate
 
 plugins {
-    id("com.jeff-media.fix-javadoc-plugin")
-    id("shadow-plugin")
+    id("java-plugin")
 
     `maven-publish`
 }
@@ -39,7 +38,7 @@ tasks {
                 artifact(tasks.named("sourcesJar"))
                 artifact(tasks.named("javadocJar"))
 
-                from(components["shadow"])
+                from(components["java"])
             }
         }
 
@@ -52,13 +51,6 @@ tasks {
                     password = System.getenv().getOrDefault("GRADLE_PASSWORD", "")
                 }
             }
-        }
-    }
-
-    withType<com.jeff_media.fixjavadoc.FixJavadoc> {
-        configureEach {
-            newLineOnMethodParameters.set(false)
-            keepOriginal.set(false)
         }
     }
 }

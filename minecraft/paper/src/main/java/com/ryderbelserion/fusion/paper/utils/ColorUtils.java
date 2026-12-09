@@ -1,12 +1,45 @@
 package com.ryderbelserion.fusion.paper.utils;
 
+import com.ryderbelserion.fusion.api.utils.AdvUtils;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Color;
 import org.bukkit.DyeColor;
 import org.jspecify.annotations.NullMarked;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @NullMarked
 public class ColorUtils {
+
+    public static String convert(final String component) {
+        return convert(component, false);
+    }
+
+    public static List<String> convert(final List<String> components) {
+        return convert(components, false);
+    }
+
+    public static List<String> convert(final List<String> components, final boolean isMessage) {
+        return new ArrayList<>(components.size()) {{
+            components.forEach(line -> add(convert(line, isMessage)));
+        }};
+    }
+
+    public static String convert(final String component, final boolean isMessage) {
+        return AdvUtils.fromComponent(toComponent(component), isMessage);
+    }
+
+    public static List<Component> toComponent(final List<String> lore) {
+        return new ArrayList<>(lore.size()) {{
+            lore.forEach(line -> add(toComponent(line)));
+        }};
+    }
+
+    public static Component toComponent(final String component) {
+        return LegacyComponentSerializer.legacyAmpersand().deserialize(component.replace("§", "&"));
+    }
 
     public static DyeColor getDyeColor(final String value) {
         if (value.isEmpty()) return DyeColor.WHITE;

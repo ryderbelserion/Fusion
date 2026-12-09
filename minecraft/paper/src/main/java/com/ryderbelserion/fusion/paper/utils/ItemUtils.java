@@ -34,7 +34,7 @@ import java.util.Optional;
 @NullMarked
 public class ItemUtils {
 
-    private static final FusionPaper fusion = (FusionPaper) FusionProvider.api();
+    private static final FusionPaper fusion = FusionProvider.api();
 
     public static RegistryAccess getRegistryAccess() {
         return RegistryAccess.registryAccess();

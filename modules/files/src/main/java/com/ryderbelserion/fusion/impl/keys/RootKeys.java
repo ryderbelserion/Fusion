@@ -2,13 +2,13 @@ package com.ryderbelserion.fusion.impl.keys;
 
 import com.ryderbelserion.fusion.config.annotations.Comment;
 import com.ryderbelserion.fusion.config.properties.builders.CommentsBuilder;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyHolder;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyHolder;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import org.jspecify.annotations.NullMarked;
 import static com.ryderbelserion.fusion.config.properties.PropertyBuilder.newProperty;
 
 @NullMarked
-public class RootKeys implements IPropertyHolder {
+public class RootKeys implements AbstractPropertyHolder {
 
     @Override
     public void registerComments(CommentsBuilder builder) {

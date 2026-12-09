@@ -26,7 +26,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 @NullMarked
-public class FileManager extends AbstractFileManager<FileManager> {
+public class FileManager extends AbstractFileManager {
 
     private final Map<Path, AbstractCustomFile<?, ?>> files = new ConcurrentHashMap<>();
 

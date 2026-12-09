@@ -31,51 +31,51 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 @NullMarked
-public abstract class AbstractFileManager<I> {
+public abstract class AbstractFileManager {
 
     protected final FusionConfig provider = ConfigProvider.api();
 
     protected final PropertyManager config = this.provider.getConfig();
 
-    public abstract I addFolder(final Path folder, final String jarFolder, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer);
+    public abstract AbstractFileManager addFolder(final Path folder, final String jarFolder, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer);
 
-    public I addFolder(final Path folder, final String jarFolder, final FileType fileType) {
+    public AbstractFileManager addFolder(final Path folder, final String jarFolder, final FileType fileType) {
         return addFolder(folder, jarFolder, fileType, consumer -> consumer.addAction(FileAction.EXTRACT_FOLDER));
     }
 
-    public abstract I addFile(final Path path, final String jarFolder, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer);
+    public abstract AbstractFileManager addFile(final Path path, final String jarFolder, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer);
 
-    public I addFile(final Path path, final String jarFolder, final FileType fileType) {
+    public AbstractFileManager addFile(final Path path, final String jarFolder, final FileType fileType) {
         return addFile(path, jarFolder, fileType, consumer -> consumer.addAction(FileAction.EXTRACT_FILE));
     }
 
-    public I addFolder(final Path folder, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer) {
+    public AbstractFileManager addFolder(final Path folder, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer) {
         return addFolder(folder, "", fileType, consumer);
     }
 
-    public I addFolder(final Path folder, final FileType fileType) {
+    public AbstractFileManager addFolder(final Path folder, final FileType fileType) {
         return addFolder(folder, fileType, consumer -> consumer.addAction(FileAction.EXTRACT_FOLDER));
     }
 
-    public I addFile(final Path path, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer) {
+    public AbstractFileManager addFile(final Path path, final FileType fileType, final Consumer<AbstractCustomFile<?, ?>> consumer) {
         return addFile(path, "", fileType, consumer);
     }
 
-    public I addFile(final Path path, final FileType fileType) {
+    public AbstractFileManager addFile(final Path path, final FileType fileType) {
         return addFile(path, fileType, consumer -> consumer.addAction(FileAction.EXTRACT_FILE));
     }
 
-    public abstract I addFile(final Path path, final AbstractCustomFile<?, ?> customFile);
+    public abstract AbstractFileManager addFile(final Path path, final AbstractCustomFile<?, ?> customFile);
 
-    public abstract I removeFile(final Path path);
+    public abstract AbstractFileManager removeFile(final Path path);
 
-    public abstract I reloadFile(final Path path);
+    public abstract AbstractFileManager reloadFile(final Path path);
 
-    public abstract I saveFile(final Path path);
+    public abstract AbstractFileManager saveFile(final Path path);
 
-    public abstract I purge();
+    public abstract AbstractFileManager purge();
 
-    public abstract I refresh(final boolean save);
+    public abstract AbstractFileManager refresh(final boolean save);
 
     public abstract boolean hasFile(final Path path);
 
@@ -97,17 +97,17 @@ public abstract class AbstractFileManager<I> {
 
     public abstract Optional<JarEntry> getEntry(final JarFile jarFile, final Predicate<? super JarEntry> predicate);
 
-    public abstract I extractFile(final String input, final Predicate<? super JarEntry> predicate);
+    public abstract AbstractFileManager extractFile(final String input, final Predicate<? super JarEntry> predicate);
 
-    public abstract I extractFile(final String input, final Path output);
+    public abstract AbstractFileManager extractFile(final String input, final Path output);
 
-    public final I extractFile(final String input) {
+    public final AbstractFileManager extractFile(final String input) {
         return extractFile(input, entry -> entry.getName().equalsIgnoreCase(input));
     }
 
-    public abstract I extractFolder(final String folder, final String jarFolder, final FileType fileType, final Path output);
+    public abstract AbstractFileManager extractFolder(final String folder, final String jarFolder, final FileType fileType, final Path output);
 
-    public final I extractFolder(final String folder, final FileType fileType, final Path output) {
+    public final AbstractFileManager extractFolder(final String folder, final FileType fileType, final Path output) {
         return extractFolder(folder, "", fileType, output);
     }
 
@@ -115,23 +115,23 @@ public abstract class AbstractFileManager<I> {
         return jarFolder.isBlank() ? name : name.replace("%s%s".formatted(jarFolder, "/"), "");
     }
 
-    public abstract I compressFolder(final Path path, final String content);
+    public abstract AbstractFileManager compressFolder(final Path path, final String content);
 
-    public abstract I compressFile(final Path path, @Nullable final Path folder, final String content);
+    public abstract AbstractFileManager compressFile(final Path path, @Nullable final Path folder, final String content);
     
     public abstract int getDirectorySize(final Path path, final String extension);
 
-    public abstract I writeFile(final Path path, final String content);
+    public abstract AbstractFileManager writeFile(final Path path, final String content);
     
-    public I compressFile(final Path path, final String content) {
+    public AbstractFileManager compressFile(final Path path, final String content) {
         return compressFile(path, null, content);
     }
 
-    public I compressFile(final Path path, final Path folder) {
+    public AbstractFileManager compressFile(final Path path, final Path folder) {
         return compressFile(path, folder, "");
     }
 
-    public I compressFile(final Path path) {
+    public AbstractFileManager compressFile(final Path path) {
         return compressFile(path, null, "");
     }
 

@@ -1,3 +1,5 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
 plugins {
     id("xyz.jpenilla.run-velocity")
     id("xyz.jpenilla.run-paper")
@@ -24,32 +26,12 @@ tasks.register("publish") {
 
 tasks {
     shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        val plugins = subprojects.filter { it.name.contains("example") }.map { task -> task.tasks.named<ShadowJar>("shadowJar") }
 
-        subprojects {
-            dependsOn(project.tasks.build)
-        }
+        dependsOn(plugins)
 
-        val files = subprojects.filter { it.name.contains("example") }.mapNotNull {
-            val file = it.tasks.shadowJar.get().archiveFile
-
-            if (file.isPresent) {
-                zipTree(file.get().asFile)
-            } else {
-                null
-            }
-        }
-
-        from(files) {
-            exclude("META-INF/MANIFEST.MF")
-        }
-
-        doFirst {
-            files.forEach { file ->
-                file.matching { include("META-INF/MANIFEST.MF") }.files.forEach {
-                    manifest.from(it)
-                }
-            }
+        plugins.forEach { jar ->
+            from(zipTree(jar.flatMap { it.archiveFile })) { exclude("META-INF/MANIFEST.MF") }
         }
     }
 
@@ -63,7 +45,7 @@ tasks {
 
         minecraftVersion(libs.versions.minecraft.get())
 
-        pluginJars.setFrom(rootProject.tasks.shadowJar)
+        pluginJars.setFrom(rootProject.tasks.jar)
 
         runDirectory(rootDir.resolve("run").resolve("paper"))
     }
@@ -71,7 +53,7 @@ tasks {
     runVelocity {
         velocityVersion(libs.versions.velocity.get())
 
-        pluginJars.setFrom(rootProject.tasks.shadowJar)
+        pluginJars.setFrom(rootProject.tasks.jar)
 
         runDirectory(rootDir.resolve("run").resolve("velocity"))
     }

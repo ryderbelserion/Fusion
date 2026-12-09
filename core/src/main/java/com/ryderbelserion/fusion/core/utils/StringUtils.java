@@ -20,7 +20,7 @@ public class StringUtils {
     private static final Pattern BRACKET_PATTERN = Pattern.compile("\\{(.*?)}");
     private static final Pattern ANGLE_PATTERN = Pattern.compile("[<>]");
 
-    private static final FusionCore fusion = (FusionCore) FusionProvider.api();
+    private static final FusionCore fusion = FusionProvider.api();
 
     public static List<String> getStringList(final CommentedConfigurationNode node, final List<String> defaultValues) {
         return FileUtils.getStringList(node, defaultValues);

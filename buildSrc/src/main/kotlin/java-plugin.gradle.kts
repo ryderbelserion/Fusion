@@ -5,22 +5,19 @@ plugins {
 project.version = rootProject.version
 
 repositories {
+    mavenCentral()
+
+    maven("https://jitpack.io")
+
     maven("https://repo.codemc.io/repository/maven-public")
 
     maven("https://repo.opencollab.dev/maven-snapshots")
 
     maven("https://repo.crazycrew.us/releases")
-
-    maven("https://jitpack.io")
-
-    mavenCentral()
 }
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
-
-    withSourcesJar()
-    withJavadocJar()
 }
 
 tasks {

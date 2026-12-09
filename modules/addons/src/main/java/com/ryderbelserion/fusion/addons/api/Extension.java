@@ -1,8 +1,8 @@
 package com.ryderbelserion.fusion.addons.api;
 
-import com.ryderbelserion.fusion.addons.api.interfaces.IExtension;
+import com.ryderbelserion.fusion.addons.api.interfaces.AbstractExtension;
 
-public class Extension extends IExtension {
+public class Extension extends AbstractExtension {
 
     public Extension() {}
 

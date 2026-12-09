@@ -2,7 +2,7 @@ package com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.cosme
 
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.paper.builders.items.BaseItemBuilder;
-import com.ryderbelserion.fusion.paper.builders.items.types.plugins.ICustomItem;
+import com.ryderbelserion.fusion.paper.builders.items.types.plugins.AbstractCustomItem;
 import com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.VanillaItemStack;
 import de.skyslycer.hmcwraps.HMCWraps;
 import de.skyslycer.hmcwraps.serialization.wrap.PhysicalWrap;
@@ -13,7 +13,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Map;
 import java.util.Optional;
 
-public final class HMCCustomItem extends ICustomItem {
+public final class HMCCustomItem extends AbstractCustomItem {
 
     public HMCCustomItem(@NonNull final BaseItemBuilder builder, @NonNull final String item, final boolean isEnabled) {
         super(builder, item, isEnabled);

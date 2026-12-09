@@ -7,8 +7,8 @@ import org.spongepowered.configurate.ConfigurationOptions;
 import org.spongepowered.configurate.loader.HeaderMode;
 import com.ryderbelserion.fusion.config.properties.PropertyDataBuilder;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyData;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyHolder;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyData;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyHolder;
 import org.spongepowered.configurate.yaml.enums.NodeStyle;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -36,10 +36,10 @@ public final class ConfigBuilder {
 
     private UnaryOperator<ConfigurationOptions> options = null;
     private MigrationService migrationService;
-    private IPropertyData propertyData;
+    private AbstractPropertyData propertyData;
 
     @SafeVarargs
-    public @NonNull final ConfigBuilder configuration(final Class<? extends IPropertyHolder>... properties) {
+    public @NonNull final ConfigBuilder configuration(final Class<? extends AbstractPropertyHolder>... properties) {
         this.propertyData = PropertyDataBuilder.createConfiguration(this.path, Arrays.asList(properties));
 
         return this;

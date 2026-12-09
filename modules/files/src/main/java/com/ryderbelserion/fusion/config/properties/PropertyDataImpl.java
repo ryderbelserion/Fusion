@@ -1,5 +1,6 @@
 package com.ryderbelserion.fusion.config.properties;
 
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyData;
 import com.ryderbelserion.fusion.config.properties.objects.primitives.string.ListProperty;
 import com.ryderbelserion.fusion.files.utils.FileUtils;
 import io.leangen.geantyref.TypeToken;
@@ -7,7 +8,6 @@ import org.jspecify.annotations.NullMarked;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 import org.spongepowered.configurate.serialize.SerializationException;
 import com.ryderbelserion.fusion.config.properties.builders.AliasBuilder;
-import com.ryderbelserion.fusion.config.properties.interfaces.IPropertyData;
 import com.ryderbelserion.fusion.config.properties.objects.enums.PropertyType;
 import com.ryderbelserion.fusion.config.properties.objects.interfaces.Property;
 import java.util.List;
@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 @NullMarked
-public final class PropertyDataImpl implements IPropertyData {
+public final class PropertyDataImpl implements AbstractPropertyData {
 
     private final PropertyDataBuilder propertyDataBuilder;
     private final Map<Object[], PropertyHolder> properties;

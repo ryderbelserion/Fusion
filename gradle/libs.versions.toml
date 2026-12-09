@@ -15,6 +15,8 @@ adventure = "5.2.0" # https://github.com/KyoriPowered/adventure/
 run-paper = "3.1.0" # https://github.com/jpenilla/run-task/
 paper = "26.3.build.+" # https://github.com/PaperMC/Paper/
 
+adventure-fabric = "7.2.0" # https://github.com/KyoriPowered/adventure/
+
 ## Velocity API
 velocity = "4.2.1-SNAPSHOT" # https://docs.papermc.io/velocity/dev/creating-your-first-plugin/
 
@@ -42,7 +44,6 @@ placeholderapi = "2.12.2" # https://github.com/placeholderapi/
 hmcwraps = "1.8.2" # https://docs.hibiscusmc.com/hmcwraps/api/
 
 ## Gradle API
-fix-javadoc = "1.19" # https://github.com/mfnalex/gradle-fix-javadoc-plugin/
 shadow = "9.6.1" # https://github.com/GradleUp/shadow/
 
 ## Logging API
@@ -56,9 +57,6 @@ url = "https://repo.crazycrew.us/releases"
 fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }
 
 [libraries]
-# https://github.com/mfnalex/gradle-fix-javadoc-plugin/
-fix-javadoc = { module = "com.jeff-media.fix-javadoc-plugin:com.jeff-media.fix-javadoc-plugin.gradle.plugin", version.ref = "fix-javadoc" }
-
 # https://github.com/PaperMC/paperweight/
 paperweight = { module = "io.papermc.paperweight.userdev:io.papermc.paperweight.userdev.gradle.plugin", version.ref = "paperweight" }
 
@@ -111,6 +109,8 @@ kyori-logger = { module = "net.kyori:adventure-text-logger-slf4j", version.ref =
 kyori-text = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
 kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 
+kyori-fabric = { module = "net.kyori:adventure-platform-fabric", version.ref = "adventure-fabric" }
+
 # Logging API
 tinylog-log4j = { module = "org.tinylog:slf4j-tinylog", version.ref = "tinylog" }
 tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
@@ -127,7 +127,6 @@ minecraft = { group = "com.mojang", name = "minecraft", version.ref = "minecraft
 velocity = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
 [bundles]
 adventure = [
-    "kyori-legacy",
     "kyori-logger",
     "kyori-text",
     "kyori-api"
@@ -148,7 +147,6 @@ shared = [
 ]
 
 build = [
-    "fix-javadoc",
     "shadow"
 ]
 

@@ -13,7 +13,7 @@ import com.ryderbelserion.fusion.paper.builders.items.types.SkullBuilder;
 import com.ryderbelserion.fusion.paper.builders.items.types.custom.CustomBuilder;
 import com.ryderbelserion.fusion.paper.builders.items.types.fireworks.FireworkBuilder;
 import com.ryderbelserion.fusion.paper.builders.items.types.fireworks.FireworkStarBuilder;
-import com.ryderbelserion.fusion.paper.builders.items.types.plugins.ICustomItem;
+import com.ryderbelserion.fusion.paper.builders.items.types.plugins.AbstractCustomItem;
 import com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.cosmetics.HMCCustomItem;
 import com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.custom.CraftEngineCustomItem;
 import com.ryderbelserion.fusion.paper.builders.items.types.plugins.types.custom.ItemsAdderCustomItem;
@@ -331,7 +331,7 @@ public abstract class BaseItemBuilder<B extends BaseItemBuilder<B>> {
     public @NonNull B withCustomItem(@NonNull final String item) {
         final String plugin = this.fusion.getItemsPlugin().toLowerCase();
 
-        final ICustomItem customItem = switch (plugin) {
+        final AbstractCustomItem customItem = switch (plugin) {
             case "craftengine" -> new CraftEngineCustomItem(this, item, false).init();
             case "itemsadder" -> new ItemsAdderCustomItem(this, item, false).init();
             case "oraxen" -> new OraxenCustomItem(this, item, false).init();

@@ -32,20 +32,16 @@ public abstract class FoliaScheduler implements Runnable {
         this(plugin, type, TimeUnit.SECONDS);
     }
 
-    private World world;
-    private int x;
-    private int z;
+    private Location location;
 
-    public FoliaScheduler(@NonNull final JavaPlugin plugin, @NonNull final World world, final int x, final int z) {
+    public FoliaScheduler(@NonNull final JavaPlugin plugin, @NonNull final World world, final int x, final int y, final int z) {
         this(plugin, Scheduler.region_scheduler, TimeUnit.SECONDS);
 
-        this.world = world;
-        this.x = x;
-        this.z = z;
+        this.location = new Location(world, x, y, z);
     }
 
     public FoliaScheduler(@NonNull final JavaPlugin plugin, @NonNull final Location location) {
-        this(plugin, location.getWorld(), location.getBlockX() >> 4, location.getBlockZ() >> 4);
+        this(plugin, location.getWorld(), location.getBlockX() >> 4, location.getBlockY(), location.getBlockZ() >> 4);
     }
 
     private Runnable retired;
@@ -54,6 +50,7 @@ public abstract class FoliaScheduler implements Runnable {
     public FoliaScheduler(@NonNull final JavaPlugin plugin, @Nullable final Runnable retired, @NonNull final Entity entity) {
         this(plugin, Scheduler.entity_scheduler);
 
+        this.location = entity.getLocation();
         this.retired = retired;
         this.entity = entity;
     }
@@ -67,13 +64,15 @@ public abstract class FoliaScheduler implements Runnable {
         long maxInterval = Math.max(1, interval);
 
         switch (this.type) {
-            case global_scheduler -> task = this.server.getGlobalRegionScheduler().runAtFixedRate(this.plugin, scheduledTask -> this.run(), maxDelay, maxInterval);
-            case async_scheduler -> task = this.server.getAsyncScheduler().runAtFixedRate(this.plugin, scheduledTask -> this.run(), maxDelay, maxInterval, this.timeUnit);
-            case region_scheduler -> task = this.server.getRegionScheduler().runAtFixedRate(this.plugin, this.world, this.x, this.z, scheduledTask -> this.run(), maxDelay, maxInterval);
+            case global_scheduler -> task = this.server.getGlobalRegionScheduler().runAtFixedRate(this.plugin, _ -> this.run(), maxDelay, maxInterval);
+            case async_scheduler -> task = this.server.getAsyncScheduler().runAtFixedRate(this.plugin, _ -> this.run(), maxDelay, maxInterval, this.timeUnit);
+            case region_scheduler -> task = this.server.getRegionScheduler().runAtFixedRate(this.plugin, this.location, _ -> this.run(), maxDelay, maxInterval);
             case entity_scheduler -> {
-                if (this.entity == null) throw new FusionException("Cannot run fixed rate entity task if the entity is null");
+                if (this.entity == null) {
+                    throw new FusionException("Cannot run fixed rate entity task if the entity is null");
+                }
 
-                task = this.entity.getScheduler().runAtFixedRate(this.plugin, scheduledTask -> this.run(), this.retired, maxDelay, maxInterval);
+                task = this.entity.getScheduler().runAtFixedRate(this.plugin, _ -> this.run(), this.retired, maxDelay, maxInterval);
             }
 
             default -> throw new FusionException("The task type is not supported!");
@@ -90,13 +89,15 @@ public abstract class FoliaScheduler implements Runnable {
         long maxDelay = Math.max(1, delay);
 
         switch (this.type) {
-            case global_scheduler -> task = this.server.getGlobalRegionScheduler().runDelayed(this.plugin, scheduledTask -> this.run(), maxDelay);
-            case async_scheduler -> task = this.server.getAsyncScheduler().runDelayed(this.plugin, scheduledTask -> this.run(), maxDelay, this.timeUnit);
-            case region_scheduler -> task = this.server.getRegionScheduler().runDelayed(this.plugin, this.world, this.x, this.z, scheduledTask -> this.run(), maxDelay);
+            case global_scheduler -> task = this.server.getGlobalRegionScheduler().runDelayed(this.plugin, _ -> this.run(), maxDelay);
+            case async_scheduler -> task = this.server.getAsyncScheduler().runDelayed(this.plugin, _ -> this.run(), maxDelay, this.timeUnit);
+            case region_scheduler -> task = this.server.getRegionScheduler().runDelayed(this.plugin, this.location, _ -> this.run(), maxDelay);
             case entity_scheduler -> {
-                if (this.entity == null) throw new FusionException("Cannot run delayed entity task if the entity is null.");
+                if (this.entity == null) {
+                    throw new FusionException("Cannot run delayed entity task if the entity is null.");
+                }
 
-                task = this.entity.getScheduler().runDelayed(this.plugin, scheduledTask -> this.run(), this.retired, maxDelay);
+                task = this.entity.getScheduler().runDelayed(this.plugin, _ -> this.run(), this.retired, maxDelay);
             }
 
             default -> throw new FusionException("The task type is not supported!");
@@ -111,13 +112,15 @@ public abstract class FoliaScheduler implements Runnable {
         ScheduledTask task;
 
         switch (this.type) {
-            case global_scheduler -> task = this.server.getGlobalRegionScheduler().run(this.plugin, scheduledTask -> this.run());
-            case async_scheduler -> task = this.server.getAsyncScheduler().runDelayed(this.plugin, scheduledTask -> this.run(), 50, TimeUnit.MILLISECONDS);
-            case region_scheduler -> task = this.server.getRegionScheduler().run(this.plugin, this.world, this.x, this.z, scheduledTask -> this.run());
+            case global_scheduler -> task = this.server.getGlobalRegionScheduler().run(this.plugin, _ -> this.run());
+            case async_scheduler -> task = this.server.getAsyncScheduler().runDelayed(this.plugin, _ -> this.run(), 50, TimeUnit.MILLISECONDS);
+            case region_scheduler -> task = this.server.getRegionScheduler().run(this.plugin, this.location, _ -> this.run());
             case entity_scheduler -> {
-                if (this.entity == null) throw new FusionException("Cannot run delayed entity task if the entity is null.");
+                if (this.entity == null) {
+                    throw new FusionException("Cannot run delayed entity task if the entity is null.");
+                }
 
-                task = this.entity.getScheduler().run(this.plugin, scheduledTask -> this.run(), this.retired);
+                task = this.entity.getScheduler().run(this.plugin, _ -> this.run(), this.retired);
             }
 
             default -> throw new FusionException("The task type is not supported!");
@@ -132,13 +135,15 @@ public abstract class FoliaScheduler implements Runnable {
         ScheduledTask task;
 
         switch (this.type) {
-            case global_scheduler -> task = this.server.getGlobalRegionScheduler().run(this.plugin, scheduledTask -> this.run());
-            case async_scheduler -> task = this.server.getAsyncScheduler().runNow(this.plugin, scheduledTask -> this.run());
-            case region_scheduler -> task = this.server.getRegionScheduler().run(this.plugin, this.world, this.x, this.z, scheduledTask -> this.run());
+            case global_scheduler -> task = this.server.getGlobalRegionScheduler().run(this.plugin, _ -> this.run());
+            case async_scheduler -> task = this.server.getAsyncScheduler().runNow(this.plugin, _ -> this.run());
+            case region_scheduler -> task = this.server.getRegionScheduler().run(this.plugin, this.location, _ -> this.run());
             case entity_scheduler -> {
-                if (this.entity == null) throw new FusionException("Cannot immediately run entity task if the entity is null.");
+                if (this.entity == null) {
+                    throw new FusionException("Cannot immediately run entity task if the entity is null.");
+                }
 
-                task = this.entity.getScheduler().run(this.plugin, scheduledTask -> this.run(), this.retired);
+                task = this.entity.getScheduler().run(this.plugin, _ -> this.run(), this.retired);
             }
 
             default -> throw new FusionException("The task type is not supported!");
@@ -152,12 +157,14 @@ public abstract class FoliaScheduler implements Runnable {
         
         switch (this.type) {
             case global_scheduler -> this.server.getGlobalRegionScheduler().execute(this.plugin, this);
-            case async_scheduler -> this.server.getAsyncScheduler().runNow(this.plugin, scheduledTask -> this.run());
-            case region_scheduler -> this.server.getRegionScheduler().run(this.plugin, this.world, this.x, this.z, scheduledTask -> this.run());
+            case async_scheduler -> this.server.getAsyncScheduler().runNow(this.plugin, _ -> this.run());
+            case region_scheduler -> this.server.getRegionScheduler().run(this.plugin, this.location, _ -> this.run());
             case entity_scheduler -> {
-                if (this.entity == null) throw new FusionException("Cannot immediately execute entity task if the entity is null.");
+                if (this.entity == null) {
+                    throw new FusionException("Cannot immediately execute entity task if the entity is null.");
+                }
                 
-                this.entity.getScheduler().run(this.plugin, scheduledTask -> this.run(), this.retired);
+                this.entity.getScheduler().run(this.plugin, _ -> this.run(), this.retired);
             }
             
             default -> throw new FusionException("The task type is not supported!");
@@ -196,10 +203,14 @@ public abstract class FoliaScheduler implements Runnable {
     }
 
     private void isNotScheduled() throws FusionException {
-        if (this.task == null) throw new FusionException("The task is not yet scheduled.");
+        if (this.task == null) {
+            throw new FusionException("The task is not yet scheduled.");
+        }
     }
 
     private void isScheduled() throws FusionException {
-        if (this.task != null) throw new FusionException("The task is already scheduled as %s".formatted(this.task.hashCode()));
+        if (this.task != null) {
+            throw new FusionException("The task is already scheduled as %s".formatted(this.task.hashCode()));
+        }
     }
 }

@@ -6,12 +6,12 @@ public class FusionProvider {
 
     private static FusionApi fusion;
 
-    public static FusionApi api() {
+    public static <T extends FusionApi> T api() {
         if (FusionProvider.fusion == null) {
             throw new FusionException("Failed to fetch Fusion API, is it enabled?");
         }
 
-        return FusionProvider.fusion;
+        return (T) FusionProvider.fusion;
     }
 
     public static void register(final FusionApi fusion) {

@@ -6,11 +6,11 @@ plugins {
 project.group = "${rootProject.group}.velocity"
 
 dependencies {
-    api(project(":fusion-kyori"))
+    api(project(":fusion-core"))
 }
 
 tasks {
     shadowJar {
-        dependsOn(project(":fusion-kyori").tasks.shadowJar)
+        dependsOn(project(":fusion-core").tasks.shadowJar)
     }
 }

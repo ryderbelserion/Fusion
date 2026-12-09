@@ -6,27 +6,22 @@ plugins {
 
 project.group = "${rootProject.group}.fabric"
 
-configurations {
-    resolvable("shade") {
-        extendsFrom(shadow)
-    }
-}
-
 repositories {
     maven("https://maven.fabricmc.net/")
 }
 
 dependencies {
-    compileOnly(project(":fusion-kyori"))
-
     compileOnly(libs.fabric.loader)
     compileOnly(libs.fabric.api)
 
     minecraft(libs.minecraft)
+
+    api(project(":fusion-core"))
+    implementation(libs.kyori.fabric)
 }
 
 tasks {
-    shadowJar {
+    /*shadowJar {
         configurations.set(emptyList())
-    }
+    }*/
 }
