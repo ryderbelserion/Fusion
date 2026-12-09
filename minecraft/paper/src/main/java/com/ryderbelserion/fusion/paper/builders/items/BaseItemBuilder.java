@@ -3,6 +3,7 @@ package com.ryderbelserion.fusion.paper.builders.items;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.exceptions.FusionException;
+import com.ryderbelserion.fusion.api.utils.AdvUtils;
 import com.ryderbelserion.fusion.paper.FusionPaper;
 import com.ryderbelserion.fusion.paper.builders.gui.interfaces.GuiAction;
 import com.ryderbelserion.fusion.paper.builders.gui.objects.GuiItem;
@@ -147,7 +148,7 @@ public abstract class BaseItemBuilder<B extends BaseItemBuilder<B>> {
         ItemType.LINGERING_POTION.key().asString()
     );
 
-    protected final FusionPaper fusion = (FusionPaper) FusionProvider.api();
+    protected final FusionPaper fusion = FusionProvider.api();
     
     protected ItemStack itemStack;
     protected ItemType itemType;
@@ -263,6 +264,44 @@ public abstract class BaseItemBuilder<B extends BaseItemBuilder<B>> {
         };
 
         return (B) this;
+    }
+
+    public @NonNull String getDisplayName() { // fetches the display name and accounts for custom item plugins having their own name.
+        if (!this.displayName.isEmpty()) {
+            return this.displayName;
+        }
+
+        Component title = Component.empty();
+
+        if (this.itemStack.hasData(DataComponentTypes.ITEM_NAME)) {
+            title = this.itemStack.getData(DataComponentTypes.ITEM_NAME);
+        } else if (this.itemStack.hasData(DataComponentTypes.CUSTOM_NAME)) {
+            title = this.itemStack.getData(DataComponentTypes.CUSTOM_NAME);
+        }
+
+        if (title == null || title.equals(Component.empty())) {
+            return "<lang:%s>".formatted(this.itemType.translationKey());
+        }
+
+        return AdvUtils.fromComponent(title);
+    }
+
+    public @NonNull List<String> getPlainLore() {
+        final List<String> plainLore = new ArrayList<>();
+
+        if (this.itemStack.hasData(DataComponentTypes.LORE)) {
+            final ItemLore lore = this.itemStack.getData(DataComponentTypes.LORE);
+
+            if (lore != null) {
+                lore.lines().forEach(line -> plainLore.add(PlainTextComponentSerializer.plainText().serialize(line)));
+            }
+        }
+
+        return plainLore;
+    }
+
+    public @NonNull String getPlainName() {
+        return PlainTextComponentSerializer.plainText().serializeOr(AdvUtils.parse(getDisplayName()), "");
     }
 
     public @NonNull B withDisplayName(@NonNull final String displayName) {
@@ -456,36 +495,6 @@ public abstract class BaseItemBuilder<B extends BaseItemBuilder<B>> {
         ItemUtils.getEnchantment(enchant).ifPresent(enchantment -> this.itemStack.removeEnchantment(enchantment));
 
         return (B) this;
-    }
-
-    public @NonNull String getPlainName() {
-        Component component = Component.empty();
-
-        if (this.itemStack.hasData(DataComponentTypes.ITEM_NAME)) {
-            final Component itemName = this.itemStack.getData(DataComponentTypes.ITEM_NAME);
-
-            if (itemName != null) component = itemName;
-        } else if (this.itemStack.hasData(DataComponentTypes.CUSTOM_NAME)) {
-            final Component customName = this.itemStack.getData(DataComponentTypes.CUSTOM_NAME);
-
-            if (customName != null) component = customName;
-        }
-
-        return PlainTextComponentSerializer.plainText().serializeOr(component, "");
-    }
-
-    public @NonNull List<String> getPlainLore() {
-        final List<String> plainLore = new ArrayList<>();
-
-        if (this.itemStack.hasData(DataComponentTypes.LORE)) {
-            final ItemLore lore = this.itemStack.getData(DataComponentTypes.LORE);
-
-            if (lore != null) {
-                lore.lines().forEach(line -> plainLore.add(PlainTextComponentSerializer.plainText().serialize(line)));
-            }
-        }
-
-        return plainLore;
     }
 
     public @NonNull B addEnchantGlint() {
