@@ -7,7 +7,7 @@ import com.ryderbelserion.fusion.api.interfaces.mods.types.AbstractMod;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-public final class Mod extends AbstractMod {
+public class Mod extends AbstractMod {
 
     private final FusionCore fusion = FusionProvider.api();
 

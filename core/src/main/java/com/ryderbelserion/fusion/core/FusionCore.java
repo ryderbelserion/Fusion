@@ -9,7 +9,6 @@ import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
 import com.ryderbelserion.fusion.core.registry.mods.ModRegistry;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
-import com.ryderbelserion.fusion.files.exceptions.CustomException;
 import com.ryderbelserion.fusion.impl.FusionConfig;
 import com.ryderbelserion.fusion.impl.keys.RootKeys;
 import net.kyori.adventure.text.Component;
@@ -51,6 +50,10 @@ public abstract class FusionCore<S> extends FusionApi<S, Component, FileManager>
 
     public void registerPermission(final PermissionContext context) {
 
+    }
+
+    public String convert(final String message, final boolean isMessage) {
+        return message;
     }
 
     public abstract boolean isModReady(final FusionKey key);
@@ -178,6 +181,10 @@ public abstract class FusionCore<S> extends FusionApi<S, Component, FileManager>
     @Override
     public final Path getDataPath() {
         return this.path;
+    }
+
+    public final ModRegistry getModRegistry() {
+        return this.modRegistry;
     }
 
     @Override

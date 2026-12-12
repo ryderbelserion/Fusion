@@ -7,6 +7,7 @@ import com.ryderbelserion.fusion.core.FusionCore;
 import com.ryderbelserion.fusion.core.permissions.PermissionContext;
 import com.ryderbelserion.fusion.paper.builders.gui.GuiManager;
 import com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener;
+import com.ryderbelserion.fusion.paper.utils.ColorUtils;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import me.arcaniax.hdb.api.HeadDatabaseAPI;
 import me.clip.placeholderapi.PlaceholderAPI;
@@ -115,6 +116,11 @@ public final class FusionPaper extends FusionCore<Audience> {
         }, context.getChildren());
 
         this.pluginManager.addPermission(permission);
+    }
+
+    @Override
+    public @NonNull String convert(@NonNull final String message, final boolean isMessage) {
+        return ColorUtils.convert(message, isMessage);
     }
 
     @Override
