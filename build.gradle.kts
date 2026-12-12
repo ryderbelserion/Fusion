@@ -1,5 +1,3 @@
-import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-
 plugins {
     id("xyz.jpenilla.run-velocity")
     id("xyz.jpenilla.run-paper")
@@ -14,24 +12,24 @@ tasks.register("publishLocally") {
     description = "Publishes the library to the local repository!"
     group = "fusion"
 
-    dependsOn(subprojects.map { task -> task.tasks.matching { task -> task.name == "publishToMavenLocal" } })
+    dependsOn(subprojects.map { subproject -> subproject.tasks.matching { project -> project.name == "publishToMavenLocal" } })
 }
 
 tasks.register("publish") {
     description = "Publishes the library to the remote repository!"
     group = "fusion"
 
-    dependsOn(subprojects.map { task -> task.tasks.matching { task -> task.name == "publish" } })
+    dependsOn(subprojects.map { subproject -> subproject.tasks.matching { project -> project.name == "publish" } })
 }
 
 tasks {
     shadowJar {
-        val plugins = subprojects.filter { it.name.contains("example") }.map { task -> task.tasks.named<ShadowJar>("shadowJar") }
+        val plugins = subprojects.filter { subproject -> subproject.name.contains("example") }.map { project -> project.tasks.shadowJar }
 
         dependsOn(plugins)
 
-        plugins.forEach { jar ->
-            from(zipTree(jar.flatMap { it.archiveFile })) { exclude("META-INF/MANIFEST.MF") }
+        plugins.forEach { plugin ->
+            from(zipTree(plugin.flatMap { project -> project.archiveFile })) { exclude("META-INF/MANIFEST.MF") }
         }
     }
 

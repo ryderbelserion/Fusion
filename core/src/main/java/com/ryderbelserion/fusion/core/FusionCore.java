@@ -38,8 +38,9 @@ public abstract class FusionCore<S> extends FusionApi<S, Component, FileManager>
     protected final Path path;
 
     public FusionCore(final Path path, final String namespace) {
-        this.messageRegistry = new MessageRegistry(this, FusionKey.key(this.namespace =namespace, "default"));
+        this.messageRegistry = new MessageRegistry(this, FusionKey.key(namespace.toLowerCase(), "default"));
         this.modRegistry = new ModRegistry();
+        this.namespace = namespace;
 
         this.provider = new FusionConfig(this.path = path);
         this.provider.build();
