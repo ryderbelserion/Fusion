@@ -24,6 +24,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -119,6 +120,23 @@ public final class FusionPaper extends FusionCore<Audience> {
         }, context.getChildren());
 
         this.pluginManager.addPermission(permission);
+    }
+
+    @Override
+    public @NonNull List<String> convertList(@NonNull final List<String> messages, final boolean isMessage) {
+        final List<String> lines = new ArrayList<>();
+
+        for (final String message : messages) {
+            if (message.isBlank()) {
+                lines.add(message);
+
+                continue;
+            }
+
+            lines.add(ColorUtils.convert(message, isMessage));
+        }
+
+        return lines;
     }
 
     @Override

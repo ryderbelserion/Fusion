@@ -53,12 +53,16 @@ public abstract class FusionCore<S> extends FusionApi<S, Component, FileManager>
 
     }
 
-    public String convert(final String message, final boolean isMessage) {
-        return message;
+    public List<String> convertList(final List<String> messages, final boolean isMessage) {
+        return messages;
     }
 
     public String convert(final List<String> messages, final boolean isMessage) {
         return StringUtils.toString(messages);
+    }
+
+    public String convert(final String message, final boolean isMessage) {
+        return message;
     }
 
     public abstract boolean isModReady(final FusionKey key);
