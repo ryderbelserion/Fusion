@@ -1,7 +1,7 @@
 import java.time.LocalDate
 
 plugins {
-    id("java-plugin")
+    id("shadow-plugin")
 
     `maven-publish`
 }
@@ -35,10 +35,7 @@ tasks {
                 groupId = rootProject.group as String
                 artifactId = project.name
 
-                artifact(tasks.named("sourcesJar"))
-                artifact(tasks.named("javadocJar"))
-
-                from(components["java"])
+                from(components["shadow"])
             }
         }
 

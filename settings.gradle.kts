@@ -29,7 +29,7 @@ listOf(
     "modules/files" to "files",
 
     // hytale modules
-    "hytale" to "hytale",
+    //"hytale" to "hytale",
 
     // root modules
     "core" to "core",
