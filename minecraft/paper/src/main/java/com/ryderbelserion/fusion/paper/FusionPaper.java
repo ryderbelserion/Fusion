@@ -5,6 +5,7 @@ import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.FusionCore;
 import com.ryderbelserion.fusion.core.permissions.PermissionContext;
+import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.paper.builders.gui.GuiManager;
 import com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener;
 import com.ryderbelserion.fusion.paper.utils.ColorUtils;
@@ -22,6 +23,8 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -121,6 +124,11 @@ public final class FusionPaper extends FusionCore<Audience> {
     @Override
     public @NonNull String convert(@NonNull final String message, final boolean isMessage) {
         return ColorUtils.convert(message, isMessage);
+    }
+
+    @Override
+    public @NonNull String convert(@NonNull final List<String> messages, final boolean isMessage) {
+        return StringUtils.toString(ColorUtils.convert(messages, isMessage));
     }
 
     @Override

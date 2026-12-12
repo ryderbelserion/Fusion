@@ -7,6 +7,7 @@ import com.ryderbelserion.fusion.config.properties.PropertyManager;
 import com.ryderbelserion.fusion.core.permissions.PermissionContext;
 import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
 import com.ryderbelserion.fusion.core.registry.mods.ModRegistry;
+import com.ryderbelserion.fusion.core.utils.StringUtils;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.impl.FusionConfig;
@@ -54,6 +55,10 @@ public abstract class FusionCore<S> extends FusionApi<S, Component, FileManager>
 
     public String convert(final String message, final boolean isMessage) {
         return message;
+    }
+
+    public String convert(final List<String> messages, final boolean isMessage) {
+        return StringUtils.toString(messages);
     }
 
     public abstract boolean isModReady(final FusionKey key);
