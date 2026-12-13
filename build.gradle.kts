@@ -12,12 +12,16 @@ tasks.register("publishLocally") {
     description = "Publishes the library to the local repository!"
     group = "fusion"
 
+    notCompatibleWithConfigurationCache("The publish task is incompatible with the configuration cache.")
+
     dependsOn(subprojects.map { subproject -> subproject.tasks.matching { project -> project.name == "publishToMavenLocal" } })
 }
 
 tasks.register("publish") {
     description = "Publishes the library to the remote repository!"
     group = "fusion"
+
+    notCompatibleWithConfigurationCache("The publish task is incompatible with the configuration cache.")
 
     dependsOn(subprojects.map { subproject -> subproject.tasks.matching { project -> project.name == "publish" } })
 }
