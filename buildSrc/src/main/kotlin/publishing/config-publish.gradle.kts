@@ -27,7 +27,6 @@ tasks {
         options.bottom("Copyright © ${LocalDate.now().year} Ryder Belserion")
         options.linkSource(true)
         options.addBooleanOption("html5", true)
-
     }
 
     publishing {
