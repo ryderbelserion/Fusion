@@ -123,7 +123,7 @@ public abstract class FusionApi<S, C, I extends AbstractFileManager> {
             final Map<String, String> placeholders,
             final TagResolver... tags
     ) {
-        return asComponent(papi(sender, message), placeholders, tags);
+        return asComponent(papi(sender, replacePlaceholders(message, placeholders)), Map.of(), tags);
     }
 
     public C asComponent(
