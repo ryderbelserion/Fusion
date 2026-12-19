@@ -12,6 +12,7 @@ import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.item.Item;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -28,6 +29,8 @@ import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import java.util.Base64;
 import java.util.Optional;
 
@@ -38,6 +41,28 @@ public class ItemUtils {
 
     public static RegistryAccess getRegistryAccess() {
         return RegistryAccess.registryAccess();
+    }
+
+    public static String toMojangMapped(@Nullable final Material material, final boolean includeNamespace) {
+        if (material == null) {
+            return "";
+        }
+
+        if (material.isAir()) {
+            return "";
+        }
+
+        final NamespacedKey key = material.getKey();
+
+        return !includeNamespace ? key.getKey() : key.toString();
+    }
+
+    public static String toMojangMapped(final String material, final boolean includeNamespace) {
+        if (material.isEmpty()) {
+            return "";
+        }
+
+        return toMojangMapped(Material.matchMaterial(material), includeNamespace);
     }
 
     public static Optional<ItemStack> getItemStack(final String context) {

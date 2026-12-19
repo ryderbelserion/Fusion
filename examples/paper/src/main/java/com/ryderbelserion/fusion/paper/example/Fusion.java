@@ -10,6 +10,9 @@ import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
+import com.ryderbelserion.fusion.paper.utils.ItemUtils;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -24,9 +27,11 @@ public class Fusion extends JavaPlugin {
     @Override
     public void onEnable() {
         final Path path = getDataPath();
-        
+
         this.fusion = new FusionPaper(this);
         this.fusion.init();
+
+        this.fusion.log(true, Level.error, "<gold>Key: %s", ItemUtils.toMojangMapped(Material.ABANDONED_CAMP_MAP.name(), false));
 
         final FileManager fileManager = this.fusion.getFileRegistry();
 
