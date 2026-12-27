@@ -1,5 +1,6 @@
 package com.ryderbelserion.fusion.paper.example;
 
+import com.ryderbelserion.fusion.addons.ExtensionManager;
 import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
 import com.ryderbelserion.fusion.core.registry.locale.adapter.YamlMessageAdapter;
 import com.ryderbelserion.fusion.paper.FusionPaper;
@@ -30,6 +31,9 @@ public class Fusion extends JavaPlugin {
 
         this.fusion = new FusionPaper(this);
         this.fusion.init();
+
+        final ExtensionManager extensionManager = new ExtensionManager(path.resolve("extensions"));
+        extensionManager.init(this.fusion.getDepth());
 
         this.fusion.log(true, Level.error, "<gold>Key: %s", ItemUtils.toMojangMapped(Material.ABANDONED_CAMP_MAP.name(), false));
 
