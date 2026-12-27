@@ -11,6 +11,6 @@ dependencies {
 
 tasks {
     shadowJar {
-        destinationDirectory.set(rootDir.resolve("run").resolve("paper").resolve("plugins").resolve("Fusion").resolve("extensions"))
+        destinationDirectory.set(rootDir.resolve("run").resolve("velocity").resolve("plugins").resolve("fusion").resolve("extensions"))
     }
 }

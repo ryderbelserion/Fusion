@@ -15,6 +15,7 @@ dependencies {
 
 tasks {
     shadowJar {
+        dependsOn(project(":fusion-addons").tasks.shadowJar)
         dependsOn(project(":fusion-paper").tasks.shadowJar)
 
         listOf(
