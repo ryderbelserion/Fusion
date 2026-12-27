@@ -1,5 +1,7 @@
 package com.ryderbelserion.fusion.paper.builders.items;
 
+import com.destroystokyo.paper.MaterialSetTag;
+import com.destroystokyo.paper.MaterialTags;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.exceptions.FusionException;
@@ -50,105 +52,25 @@ import java.util.function.Consumer;
 
 public abstract class BaseItemBuilder<B extends BaseItemBuilder<B>> {
 
-    private static final Set<String> tools = Set.of(
-        ItemType.WOODEN_SWORD.key().asString(),
-        ItemType.WOODEN_PICKAXE.key().asString(),
-        ItemType.WOODEN_AXE.key().asString(),
-        ItemType.WOODEN_HOE.key().asString(),
-        ItemType.WOODEN_SHOVEL.key().asString(),
-
-        ItemType.STONE_SWORD.key().asString(),
-        ItemType.STONE_PICKAXE.key().asString(),
-        ItemType.STONE_AXE.key().asString(),
-        ItemType.STONE_HOE.key().asString(),
-        ItemType.STONE_SHOVEL.key().asString(),
-
-        ItemType.IRON_SWORD.key().asString(),
-        ItemType.IRON_PICKAXE.key().asString(),
-        ItemType.IRON_AXE.key().asString(),
-        ItemType.IRON_HOE.key().asString(),
-        ItemType.IRON_SHOVEL.key().asString(),
-
-        ItemType.DIAMOND_SWORD.key().asString(),
-        ItemType.DIAMOND_PICKAXE.key().asString(),
-        ItemType.DIAMOND_AXE.key().asString(),
-        ItemType.DIAMOND_HOE.key().asString(),
-        ItemType.DIAMOND_SHOVEL.key().asString(),
-
-        ItemType.GOLDEN_SWORD.key().asString(),
-        ItemType.GOLDEN_PICKAXE.key().asString(),
-        ItemType.GOLDEN_AXE.key().asString(),
-        ItemType.GOLDEN_HOE.key().asString(),
-        ItemType.GOLDEN_SHOVEL.key().asString(),
-
-        ItemType.NETHERITE_SWORD.key().asString(),
-        ItemType.NETHERITE_PICKAXE.key().asString(),
-        ItemType.NETHERITE_AXE.key().asString(),
-        ItemType.NETHERITE_HOE.key().asString(),
-        ItemType.NETHERITE_SHOVEL.key().asString(),
-
-        ItemType.COPPER_PICKAXE.key().asString(),
-        ItemType.COPPER_SHOVEL.key().asString(),
-        ItemType.COPPER_SWORD.key().asString(),
-        ItemType.COPPER_AXE.key().asString(),
-        ItemType.COPPER_HOE.key().asString()
-    );
+    protected final FusionPaper fusion = FusionProvider.api();
 
     private static final Set<String> leather_items = Set.of(
-        ItemType.LEATHER_HELMET.key().asString(),
-        ItemType.LEATHER_CHESTPLATE.key().asString(),
-        ItemType.LEATHER_LEGGINGS.key().asString(),
-        ItemType.LEATHER_BOOTS.key().asString(),
-        ItemType.LEATHER_HORSE_ARMOR.key().asString()
+            ItemType.LEATHER_HELMET.key().asString(),
+            ItemType.LEATHER_CHESTPLATE.key().asString(),
+            ItemType.LEATHER_LEGGINGS.key().asString(),
+            ItemType.LEATHER_BOOTS.key().asString(),
+            ItemType.LEATHER_HORSE_ARMOR.key().asString()
     );
 
-    private static final Set<String> armor = Set.of(
-        ItemType.CHAINMAIL_HELMET.key().asString(),
-        ItemType.CHAINMAIL_CHESTPLATE.key().asString(),
-        ItemType.CHAINMAIL_LEGGINGS.key().asString(),
-        ItemType.CHAINMAIL_BOOTS.key().asString(),
-
-        ItemType.IRON_HELMET.key().asString(),
-        ItemType.IRON_CHESTPLATE.key().asString(),
-        ItemType.IRON_LEGGINGS.key().asString(),
-        ItemType.IRON_BOOTS.key().asString(),
-
-        ItemType.DIAMOND_HELMET.key().asString(),
-        ItemType.DIAMOND_CHESTPLATE.key().asString(),
-        ItemType.DIAMOND_LEGGINGS.key().asString(),
-        ItemType.DIAMOND_BOOTS.key().asString(),
-
-        ItemType.GOLDEN_HELMET.key().asString(),
-        ItemType.GOLDEN_CHESTPLATE.key().asString(),
-        ItemType.GOLDEN_LEGGINGS.key().asString(),
-        ItemType.GOLDEN_BOOTS.key().asString(),
-
-        ItemType.NETHERITE_HELMET.key().asString(),
-        ItemType.NETHERITE_CHESTPLATE.key().asString(),
-        ItemType.NETHERITE_LEGGINGS.key().asString(),
-        ItemType.NETHERITE_BOOTS.key().asString(),
-
-        ItemType.TURTLE_HELMET.key().asString(),
-
-        ItemType.COPPER_HELMET.key().asString(),
-        ItemType.COPPER_CHESTPLATE.key().asString(),
-        ItemType.COPPER_LEGGINGS.key().asString(),
-        ItemType.COPPER_BOOTS.key().asString(),
-
-        ItemType.LEATHER_HELMET.key().asString(),
-        ItemType.LEATHER_CHESTPLATE.key().asString(),
-        ItemType.LEATHER_LEGGINGS.key().asString(),
-        ItemType.LEATHER_BOOTS.key().asString(),
-        ItemType.LEATHER_HORSE_ARMOR.key().asString()
-    );
+    private static final MaterialSetTag tools = new MaterialSetTag(new NamespacedKey("fusion", "tools_tag"))
+            .add(MaterialTags.WOODEN_TOOLS, MaterialTags.STONE_TOOLS, MaterialTags.COPPER_TOOLS, MaterialTags.IRON_TOOLS, MaterialTags.GOLDEN_TOOLS, MaterialTags.DIAMOND_TOOLS, MaterialTags.NETHERITE_TOOLS)
+            .lock();
 
     private static final Set<String> potions = Set.of(
-        ItemType.POTION.key().asString(),
-        ItemType.SPLASH_POTION.key().asString(),
-        ItemType.LINGERING_POTION.key().asString()
+            ItemType.POTION.key().asString(),
+            ItemType.SPLASH_POTION.key().asString(),
+            ItemType.LINGERING_POTION.key().asString()
     );
-
-    protected final FusionPaper fusion = FusionProvider.api();
     
     protected ItemStack itemStack;
     protected ItemType itemType;
@@ -819,11 +741,11 @@ public abstract class BaseItemBuilder<B extends BaseItemBuilder<B>> {
     }
 
     public final boolean isArmor() {
-        return armor.contains(asString());
+        return MaterialTags.ARMOR.isTagged(this.itemStack);
     }
 
     public final boolean isTool() {
-        return tools.contains(asString());
+        return tools.isTagged(this.itemStack);
     }
 
     public final boolean isLeather() {
