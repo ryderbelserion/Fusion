@@ -45,11 +45,11 @@ public class ItemBuilder extends BaseItemBuilder<ItemBuilder> {
     }
 
     public static ItemBuilder from(final ItemType itemType, final int amount) {
-        return from(itemType, amount, consumer -> {});
+        return from(itemType, amount, _ -> {});
     }
 
     public static ItemBuilder from(final ItemType itemType) {
-        return from(itemType, 1, consumer -> {});
+        return from(itemType, 1, _ -> {});
     }
 
     public static ItemBuilder from(final String itemType, final int amount) {
