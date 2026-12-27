@@ -1,14 +1,15 @@
 package com.ryderbelserion.fusion.addons.exceptions;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class InvalidExtensionException extends Exception {
 
-    public InvalidExtensionException(@NonNull final String message, @NonNull final Throwable cause) {
+    public InvalidExtensionException(final String message, final Throwable cause) {
         super(message, cause);
     }
 
-    public InvalidExtensionException(@NonNull final String message) {
+    public InvalidExtensionException(final String message) {
         super(message);
     }
 }

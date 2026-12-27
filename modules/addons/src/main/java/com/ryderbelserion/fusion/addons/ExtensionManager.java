@@ -6,7 +6,7 @@ import com.ryderbelserion.fusion.addons.exceptions.InvalidExtensionException;
 import com.ryderbelserion.fusion.addons.utils.FileUtils;
 import com.ryderbelserion.fusion.addons.api.Extension;
 import com.ryderbelserion.fusion.addons.api.interfaces.AbstractExtensionManager;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.tinylog.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,13 +17,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
+@NullMarked
 public class ExtensionManager implements AbstractExtensionManager {
 
     private final Map<String, Extension> extensions = new ConcurrentHashMap<>();
 
     private final Path parent; // parent path i.e. the extensions folder
 
-    public ExtensionManager(@NonNull final Path parent) {
+    public ExtensionManager(final Path parent) {
         this.parent = parent;
     }
 
@@ -47,7 +48,7 @@ public class ExtensionManager implements AbstractExtensionManager {
     }
 
     @Override
-    public void loadExtension(@NonNull final Path path) throws IOException, InvalidExtensionException {
+    public void loadExtension(final Path path) throws IOException, InvalidExtensionException {
         try (final SimpleExtensionClassLoader loader = new SimpleExtensionClassLoader(
                 path,
                 this.parent,
@@ -69,37 +70,32 @@ public class ExtensionManager implements AbstractExtensionManager {
     }
 
     @Override
-    public void disableExtension(@NonNull final Extension extension) {
+    public void disableExtension(final Extension extension) {
         if (!extension.isEnabled()) return;
 
         extension.onDisable();
 
         extension.setEnabled(false);
 
-        /*final SimpleExtensionClassLoader loader = extension.getClassLoader(); //todo() clean up class loader
-
-        loader.setDisabling(true);
-        loader.removeClasses();*/
-
         this.extensions.remove(extension.getName());
     }
 
     @Override
-    public void reloadExtension(@NonNull final Extension extension) {
+    public void reloadExtension(final Extension extension) {
         if (!extension.isEnabled()) return;
 
         extension.onReload();
     }
 
     @Override
-    public final boolean isExtensionEnabled(@NonNull final String name) {
+    public final boolean isExtensionEnabled(final String name) {
         final Optional<Extension> extension = getExtension(name);
 
         return extension.map(Extension::isEnabled).orElse(false);
     }
 
     @Override
-    public Optional<Extension> getExtension(@NonNull final String name) {
+    public Optional<Extension> getExtension(final String name) {
         return Optional.ofNullable(this.extensions.get(name));
     }
 
@@ -135,7 +131,7 @@ public class ExtensionManager implements AbstractExtensionManager {
     }
 
     @Override
-    public @NonNull Map<String, Extension> getExtensions() {
+    public Map<String, Extension> getExtensions() {
         return Collections.unmodifiableMap(this.extensions);
     }
 }

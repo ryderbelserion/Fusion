@@ -3,7 +3,7 @@ package com.ryderbelserion.fusion.addons.entrypoint.classloaders;
 import com.ryderbelserion.fusion.addons.api.Extension;
 import com.ryderbelserion.fusion.addons.api.meta.ExtensionMeta;
 import com.ryderbelserion.fusion.addons.exceptions.InvalidExtensionException;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.jar.JarFile;
 
+@NullMarked
 public class SimpleExtensionClassLoader extends URLClassLoader {
 
     private final Map<String, Class<?>> classes = new ConcurrentHashMap<>();
@@ -27,8 +28,8 @@ public class SimpleExtensionClassLoader extends URLClassLoader {
 
     protected boolean isDisabling;
 
-    public SimpleExtensionClassLoader(@NonNull final Path path, @NonNull final Path parent,
-                                      @NonNull final ExtensionMeta extensionMeta, @NonNull final ClassLoader loader) throws IOException, InvalidExtensionException {
+    public SimpleExtensionClassLoader(final Path path, final Path parent,
+                                      final ExtensionMeta extensionMeta, final ClassLoader loader) throws IOException, InvalidExtensionException {
         super(path.getFileName().toString(), new URL[]{path.toUri().toURL()}, loader);
 
         extensionMeta.init(this.parent = parent, this.path = path);
@@ -107,11 +108,11 @@ public class SimpleExtensionClassLoader extends URLClassLoader {
         return this.isDisabling;
     }
 
-    public @NonNull Collection<Class<?>> getClasses() {
+    public Collection<Class<?>> getClasses() {
         return this.classes.values();
     }
 
-    public @NonNull Extension getExtension() {
+    public Extension getExtension() {
         return this.extension;
     }
 }
