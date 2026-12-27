@@ -4,7 +4,7 @@ plugins {
 }
 
 project.group = "${rootProject.group}.addons"
-project.version = "1.6.1"
+project.version = "1.6.2"
 
 dependencies {
     api(libs.bundles.tinylog)
