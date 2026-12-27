@@ -2,7 +2,7 @@ package com.ryderbelserion.fusion.impl;
 
 import com.ryderbelserion.fusion.config.ConfigBuilder;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
-import com.ryderbelserion.fusion.impl.keys.RootKeys;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyHolder;
 import com.ryderbelserion.fusion.impl.objects.ConfigProvider;
 import org.spongepowered.configurate.loader.HeaderMode;
 import org.spongepowered.configurate.yaml.enums.NodeStyle;
@@ -20,7 +20,8 @@ public class FusionConfig {
 
     private PropertyManager config;
 
-    public void build() {
+    @SafeVarargs
+    public final void build(final Class<? extends AbstractPropertyHolder>... properties) {
         if (Files.notExists(this.path)) {
             try {
                 Files.createDirectory(this.path);
@@ -29,7 +30,7 @@ public class FusionConfig {
             }
         }
 
-        this.config = ConfigBuilder.withYamlPath(this.path.resolve("fusion.yml")).configuration(RootKeys.class).withHeaderMode(HeaderMode.PRESERVE).withIndent(1).withNodeStyle(NodeStyle.BLOCK).create();
+        this.config = ConfigBuilder.withYamlPath(this.path.resolve("fusion.yml")).configuration(properties).withHeaderMode(HeaderMode.PRESERVE).withIndent(1).withNodeStyle(NodeStyle.BLOCK).create();
 
         ConfigProvider.register(this);
     }

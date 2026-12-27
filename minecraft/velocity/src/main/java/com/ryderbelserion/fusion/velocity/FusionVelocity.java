@@ -4,6 +4,7 @@ import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.FusionCore;
 import com.ryderbelserion.fusion.core.permissions.PermissionContext;
+import com.ryderbelserion.fusion.impl.keys.RootKeys;
 import com.velocitypowered.api.plugin.PluginManager;
 import com.velocitypowered.api.proxy.ProxyServer;
 import net.kyori.adventure.audience.Audience;
@@ -20,7 +21,7 @@ public final class FusionVelocity extends FusionCore<Audience> {
     private final ProxyServer server;
 
     public FusionVelocity(final ComponentLogger logger, final String namespace, final ProxyServer server, final Path path) {
-        super(path, namespace);
+        super(path, namespace, RootKeys.class);
 
         this.logger = logger;
         this.server = server;

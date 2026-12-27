@@ -6,6 +6,7 @@ import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.FusionCore;
 import com.ryderbelserion.fusion.core.permissions.PermissionContext;
 import com.ryderbelserion.fusion.core.utils.StringUtils;
+import com.ryderbelserion.fusion.impl.keys.RootKeys;
 import com.ryderbelserion.fusion.paper.builders.gui.GuiManager;
 import com.ryderbelserion.fusion.paper.builders.gui.types.GuiListener;
 import com.ryderbelserion.fusion.paper.utils.ColorUtils;
@@ -37,7 +38,7 @@ public final class FusionPaper extends FusionCore<Audience> {
     private Server server;
 
     public FusionPaper(@NonNull final JavaPlugin plugin) {
-        super(plugin.getDataPath(), plugin.getName());
+        super(plugin.getDataPath(), plugin.getName(), RootKeys.class);
 
         this.logger = plugin.getComponentLogger();
         this.server = plugin.getServer();
@@ -47,7 +48,7 @@ public final class FusionPaper extends FusionCore<Audience> {
     }
 
     public FusionPaper(@NonNull final BootstrapContext context) {
-        super(context.getDataDirectory(), context.getConfiguration().getName());
+        super(context.getDataDirectory(), context.getConfiguration().getName(), RootKeys.class);
     }
 
     private HeadDatabaseAPI api;

@@ -4,6 +4,7 @@ import com.ryderbelserion.fusion.api.FusionApi;
 import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.config.properties.PropertyManager;
+import com.ryderbelserion.fusion.config.properties.interfaces.AbstractPropertyHolder;
 import com.ryderbelserion.fusion.core.permissions.PermissionContext;
 import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
 import com.ryderbelserion.fusion.core.registry.mods.ModRegistry;
@@ -37,13 +38,14 @@ public abstract class FusionCore<S> extends FusionApi<S, Component, FileManager>
     protected final String namespace;
     protected final Path path;
 
-    public FusionCore(final Path path, final String namespace) {
+    @SafeVarargs
+    public FusionCore(final Path path, final String namespace, final Class<? extends AbstractPropertyHolder>... properties) {
         this.messageRegistry = new MessageRegistry(this, FusionKey.key(namespace.toLowerCase(), "default"));
         this.modRegistry = new ModRegistry();
         this.namespace = namespace;
 
         this.provider = new FusionConfig(this.path = path);
-        this.provider.build();
+        this.provider.build(properties);
 
         this.config = this.provider.getConfig();
 

@@ -12,6 +12,7 @@ import com.ryderbelserion.fusion.api.objects.FusionKey;
 import com.ryderbelserion.fusion.core.FusionCore;
 import com.ryderbelserion.fusion.hytale.interfaces.AbstractFusionHytale;
 import com.ryderbelserion.fusion.hytale.utils.ColorUtils;
+import com.ryderbelserion.fusion.impl.keys.RootKeys;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -24,7 +25,7 @@ public class FusionHytale extends FusionCore<IMessageReceiver> implements Abstra
     private final JavaPlugin plugin;
 
     public FusionHytale(final JavaPlugin plugin, final Path path) {
-        super(path, plugin.getName());
+        super(path, plugin.getName(), RootKeys.class);
 
         this.logger = plugin.getLogger();
         this.plugin = plugin;
