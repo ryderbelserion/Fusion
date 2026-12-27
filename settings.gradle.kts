@@ -24,6 +24,7 @@ listOf(
     "minecraft/paper" to "paper",
 
     // addons processor
+    "modules/addons/weeb-addon" to "weeb-addon",
     "modules/addons" to "addons",
     // file processor
     "modules/files" to "files",

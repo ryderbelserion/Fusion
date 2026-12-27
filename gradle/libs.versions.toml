@@ -112,9 +112,7 @@ kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 kyori-fabric = { module = "net.kyori:adventure-platform-fabric", version.ref = "adventure-fabric" }
 
 # Logging API
-tinylog-log4j = { module = "org.tinylog:slf4j-tinylog", version.ref = "tinylog" }
 tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
-tinylog-api = { module = "org.tinylog:tinylog-api", version.ref = "tinylog" }
 
 # https://fabricmc.net/develop/
 fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }
@@ -158,7 +156,5 @@ paper = [
 ]
 
 tinylog = [
-    "tinylog-log4j",
-    "tinylog-impl",
-    "tinylog-api"
+    "tinylog-impl"
 ]

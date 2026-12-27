@@ -6,6 +6,8 @@ project.group = "${rootProject.group}.paper"
 
 dependencies {
     api(project(":fusion-paper"))
+    api(project(":fusion-addons"))
+
     implementation(libs.laser.paper)
 
     compileOnly(libs.bundles.shared)
