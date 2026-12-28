@@ -1,6 +1,5 @@
 package com.ryderbelserion.fusion.paper.example;
 
-import com.ryderbelserion.fusion.addons.ExtensionManager;
 import com.ryderbelserion.fusion.core.registry.locale.MessageRegistry;
 import com.ryderbelserion.fusion.core.registry.locale.adapter.YamlMessageAdapter;
 import com.ryderbelserion.fusion.paper.FusionPaper;
@@ -13,7 +12,6 @@ import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.paper.utils.ItemUtils;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -31,9 +29,6 @@ public class Fusion extends JavaPlugin {
 
         this.fusion = new FusionPaper(this);
         this.fusion.init();
-
-        final ExtensionManager extensionManager = new ExtensionManager(path.resolve("extensions"));
-        extensionManager.init(this.fusion.getDepth());
 
         this.fusion.log(true, Level.error, "<gold>Key: %s", ItemUtils.toMojangMapped(Material.ABANDONED_CAMP_MAP.name(), false));
 
@@ -95,11 +90,6 @@ public class Fusion extends JavaPlugin {
         fileManager.saveFile(path.resolve("test.yml"));
 
         new CommandManager(this).init();
-    }
-
-    @Override
-    public void onDisable() {
-
     }
 
     public @NonNull final FusionPaper getFusion() {

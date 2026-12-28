@@ -19,11 +19,11 @@ public class WeebsAddon extends Extension {
             }
         }
 
-        getLogger().info("Guten Tag!");
+        info("Guten Tag!");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("Guten Nacht!");
+        info("Guten Nacht!");
     }
 }

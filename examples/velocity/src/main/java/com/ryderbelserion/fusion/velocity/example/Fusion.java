@@ -1,6 +1,7 @@
 package com.ryderbelserion.fusion.velocity.example;
 
 import com.google.inject.Inject;
+import com.ryderbelserion.fusion.addons.ExtensionManager;
 import com.ryderbelserion.fusion.api.enums.Level;
 import com.ryderbelserion.fusion.velocity.FusionVelocity;
 import com.ryderbelserion.laser.core.objects.keys.LaserKey;
@@ -41,5 +42,8 @@ public class Fusion {
         fusion.init();
 
         fusion.log(true, Level.warn, "Key: %s", LaserKey.of("test").name());
+
+        final ExtensionManager extensionManager = new ExtensionManager(this.path.resolve("extensions"));
+        extensionManager.init(fusion.getDepth());
     }
 }

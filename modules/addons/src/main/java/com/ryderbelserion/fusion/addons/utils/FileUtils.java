@@ -2,14 +2,21 @@ package com.ryderbelserion.fusion.addons.utils;
 
 import org.jspecify.annotations.NullMarked;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Properties;
+import java.util.function.Predicate;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 @NullMarked
 public class FileUtils {
@@ -39,5 +46,41 @@ public class FileUtils {
         }
 
         return files;
+    }
+
+    public static Optional<JarEntry> getEntry(final JarFile jarFile, final Predicate<? super JarEntry> predicate) {
+        JarEntry target = null;
+
+        for (final JarEntry entry : Collections.list(jarFile.entries())) {
+            final String entryName = entry.getName();
+
+            if (entryName.endsWith(".class") || entryName.startsWith("META-INF") || entry.isDirectory()) continue;
+
+            if (!predicate.test(entry)) continue;
+
+            target = entry;
+
+            break;
+        }
+
+        return Optional.ofNullable(target);
+    }
+
+    public static Properties getProperties(final Path path) {
+        final Properties properties = new Properties();
+
+        try (final JarFile jarFile = new JarFile(path.toFile())) {
+            getEntry(jarFile, entry -> entry.getName().equalsIgnoreCase("addon.properties")).ifPresent(entry -> {
+                try (final InputStream input = jarFile.getInputStream(entry)) {
+                    properties.load(input);
+                } catch (final IOException exception) {
+                    exception.printStackTrace();
+                }
+            });
+        } catch (final IOException exception) {
+            exception.printStackTrace();
+        }
+
+        return properties;
     }
 }
