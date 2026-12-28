@@ -6,7 +6,6 @@ project.group = "${rootProject.group}.paper"
 
 dependencies {
     api(project(":fusion-paper"))
-    api(project(":fusion-addons"))
 
     implementation(libs.laser.paper)
 
@@ -15,7 +14,6 @@ dependencies {
 
 tasks {
     shadowJar {
-        dependsOn(project(":fusion-addons").tasks.shadowJar)
         dependsOn(project(":fusion-paper").tasks.shadowJar)
 
         listOf(

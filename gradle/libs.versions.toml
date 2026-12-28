@@ -104,14 +104,13 @@ laser-velocity = { module = "com.ryderbelserion.laser:laser-velocity", version.r
 laser-paper = { module = "com.ryderbelserion.laser:laser-paper", version.ref = "laser" }
 
 # https://github.com/KyoriPowered/adventure/
-kyori-legacy = { module = "net.kyori:adventure-text-serializer-legacy", version.ref = "adventure" }
 kyori-logger = { module = "net.kyori:adventure-text-logger-slf4j", version.ref = "adventure" }
 kyori-text = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
 kyori-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 
 kyori-fabric = { module = "net.kyori:adventure-platform-fabric", version.ref = "adventure-fabric" }
 
-# Logging API
+# https://tinylog.org/getting-started/
 tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
 
 # https://fabricmc.net/develop/
