@@ -2,8 +2,6 @@ package com.ryderbelserion.fusion.paper.builders.gui;
 
 import com.ryderbelserion.fusion.api.FusionProvider;
 import com.ryderbelserion.fusion.paper.FusionPaper;
-import com.ryderbelserion.fusion.paper.builders.folia.FoliaScheduler;
-import com.ryderbelserion.fusion.paper.builders.folia.Scheduler;
 import com.ryderbelserion.fusion.paper.utils.GuiUtils;
 import com.ryderbelserion.fusion.paper.builders.gui.enums.GuiState;
 import com.ryderbelserion.fusion.paper.builders.gui.interfaces.GuiAction;
@@ -12,7 +10,6 @@ import com.ryderbelserion.fusion.paper.builders.gui.objects.border.GuiFiller;
 import net.kyori.adventure.audience.Audience;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.*;
 import org.bukkit.inventory.Inventory;
@@ -166,12 +163,9 @@ public abstract class GuiBuilder<B> implements InventoryHolder, Listener {
 
     public B close(@NonNull final Player player, final InventoryCloseEvent.@NonNull Reason reason, final boolean isDelayed) {
         if (isDelayed) {
-            new FoliaScheduler(this.plugin, Scheduler.global_scheduler) {
-                @Override
-                public void run() {
-                    player.closeInventory(reason);
-                }
-            }.runDelayed(2L);
+            final Server server = this.plugin.getServer();
+
+            server.getGlobalRegionScheduler().runDelayed(this.plugin, _ -> player.closeInventory(), 2L);
 
             return (B) this;
         }
